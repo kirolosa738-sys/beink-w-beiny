@@ -1,0 +1,1 @@
+const firebaseConfig={apiKey:"AIzaSyD0LIvXn16F23Ae8dPNgsvp3c4uqzhzgag",authDomain:"betweenus-game.firebaseapp.com",projectId:"betweenus-game",storageBucket:"betweenus-game.firebasestorage.app",messagingSenderId:"196344103286",appId:"1:196344103286:web:1e47ea249f38b5584d3a57"};
