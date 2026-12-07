@@ -14,7 +14,6 @@
       --text: #f8fafc;
       --muted: #94a3b8;
       --border: rgba(255, 255, 255, 0.09);
-      --success: #10b981;
     }
 
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
@@ -131,7 +130,6 @@
     }
     .option-row input { margin-top: 0; flex: 1; }
 
-    /* شريط الاستوريات بأسلوب إنستغرام */
     .stories-strip {
       display: flex;
       gap: 12px;
@@ -201,7 +199,6 @@
       background: rgba(245, 158, 11, 0.12);
     }
 
-    /* شريط التنقل السفلي */
     nav.bottom-nav {
       position: fixed;
       bottom: 0;
@@ -229,7 +226,6 @@
     .bnav-btn span.ico { font-size: 1.15rem; }
     .bnav-btn.active { color: #fff; background: rgba(225, 29, 72, 0.2); }
 
-    /* نافذة عرض الستوري */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -275,7 +271,7 @@
     <div class="row-flex">
       <div class="pill">💎 <strong id="gemsCount">0</strong></div>
       <button class="btn-ghost" onclick="watchAdForGems()">🎬 +<span id="adRewardLabel">15</span></button>
-      <button class="btn-gold" onclick="openTab('wallet')">👑 VIP</button>
+      <button class="btn-gold" onclick="openTab('admin')">👑 VIP</button>
     </div>
   </header>
 
@@ -493,7 +489,6 @@
         <span class="vip-badge">VIP & ADMIN</span>
       </div>
 
-      <!-- قسم الجواهر والشحن والإعلانات المتاح للجميع -->
       <div class="grid-2" style="margin-bottom: 14px;">
         <div class="card" style="background: var(--card-2);">
           <h3>جمع الجواهر والشحن VIP</h3>
@@ -525,7 +520,6 @@
         <div id="adSlotContent" style="margin-top: 6px;">إعلان مميز — اشحن VIP لإزالة الإعلانات</div>
       </div>
 
-      <!-- لوحة التحكم الخاصة بالمالك فقط -->
       <div id="adminLockedNotice" class="card hidden" style="background: var(--card-2);">
         <strong>🔒 لوحة إعدادات المالك مخصصة لحساب `Kirolosa738` فقط.</strong>
         <div class="row-flex" style="margin-top: 10px;">
@@ -628,7 +622,7 @@
   </main>
 
   <!-- عارض الستوري -->
-  <div id="storyModal" class="modal-backdrop hidden" onclick="closeStoryModal(event)">
+  <div id="storyModal" class="modal-backdrop hidden" onclick="closeStoryModal()">
     <div class="card" style="max-width: 420px; width: 100%; text-align: center;" onclick="event.stopPropagation()">
       <div class="row-flex" style="justify-content: space-between; margin-bottom: 10px;">
         <strong id="modalStoryAuthor">ستوري</strong>
@@ -858,8 +852,15 @@
     }
 
     function openTab(tabName) {
-      document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
-      document.getElementById("tab-" + tabName)?.classList.remove("hidden");
+      document.querySelectorAll("main > section").forEach(sec => {
+        sec.classList.add("hidden");
+        sec.style.display = "none";
+      });
+      const target = document.getElementById("tab-" + tabName);
+      if (target) {
+        target.classList.remove("hidden");
+        target.style.display = "block";
+      }
       document.querySelectorAll(".bnav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
@@ -1175,7 +1176,6 @@
       `).join("") : `<div class="muted">لا توجد منشورات بعد.</div>`;
     }
 
-    /* الغرف الخاصة */
     function createPrivateRoom() {
       const name = document.getElementById("newRoomNameInput").value.trim() || "غرفة خاصة";
       const code = "BB-" + Math.floor(1000 + Math.random() * 9000);
@@ -1207,4 +1207,367 @@
 
     function copyRoomCode() {
       if (!app.activeRoomCode) return;
-      navigator.clipboard?.writeText(app.activeRoomCode).catc
+      navigator.clipboard?.writeText(app.activeRoomCode).catch(() => {});
+      showToast("تم نسخ كود الغرفة!");
+    }
+
+    function sendRoomMessage() {
+            const code = app.activeRoomCode;
+      const inp = document.getElementById("roomMsgInput");
+      const text = inp?.value.trim();
+      if (!code || !text) return;
+      app.rooms[code].messages.push({ sender: app.profile.name, uid: app.uid, text, type: "chat" });
+      localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      inp.value = "";
+      renderRoomView();
+    }
+
+    function sendQuestionIntoRoom() {
+      const code = app.activeRoomCode;
+      if (!code) return;
+      const q = currentQuestion.text || "سؤال سريع: إيه أكتر حاجة عاجباك في كلامنا النهاردة؟";
+      app.rooms[code].messages.push({
+        sender: app.profile.name,
+        uid: app.uid,
+        text: `🎲 سؤال داخل الغرفة: ${q}`,
+        type: "question"
+      });
+      localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      renderRoomView();
+    }
+
+    function renderRoomView() {
+      const panel = document.getElementById("activeRoomPanel");
+      const room = app.rooms[app.activeRoomCode];
+      if (!room) {
+        panel.classList.add("hidden");
+        return;
+      }
+      panel.classList.remove("hidden");
+      document.getElementById("roomTitleDisplay").textContent = room.name;
+      document.getElementById("roomCodeDisplay").textContent = room.code;
+
+      const box = document.getElementById("roomMessagesBox");
+      box.innerHTML = (room.messages || []).map(m => `
+        <div class="msg-bubble ${m.uid === app.uid ? "mine" : ""} ${m.type === "question" ? "msg-question" : ""}">
+          <div class="muted">${m.sender}</div>
+          <div style="margin-top:2px;">${m.text}</div>
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function watchAdForGems() {
+      if (app.adCode && app.adCode.trim().startsWith("http")) {
+        window.open(app.adCode.trim(), "_blank", "noopener,noreferrer");
+      }
+      app.gems += app.adReward;
+      saveEconomy();
+      showToast(`+${app.adReward} جوهرة`);
+    }
+
+    function requestVipUpgrade() {
+      const pkg = document.getElementById("vipPackageSelect").value;
+      const ref = document.getElementById("paymentRefInput").value.trim();
+      if (!ref) {
+        showToast("اكتب رقم العملية أو وسيلة التحويل");
+        return;
+      }
+      app.vipRequests.unshift({ pkg, ref, uid: app.uid, date: new Date().toLocaleString("ar-EG"), status: "قيد المراجعة" });
+      localStorage.setItem("bb_vip_requests", JSON.stringify(app.vipRequests));
+      document.getElementById("paymentRefInput").value = "";
+      renderWalletRequests();
+      if (app.isOwner) renderAdminVipRequests();
+      showToast("تم إرسال طلب VIP / شحن");
+    }
+
+    function renderWalletRequests() {
+      const box = document.getElementById("vipRequestsLog");
+      if (!box) return;
+      box.innerHTML = app.vipRequests.length ? app.vipRequests.map(r => `
+        <div class="muted" style="margin-top:6px;">• ${r.pkg} (${r.ref}) — ${r.status || "قيد المراجعة"}</div>
+      `).join("") : "";
+    }
+
+    function copyShareLink() {
+      navigator.clipboard?.writeText(window.location.href).catch(() => {});
+      showToast("تم نسخ رابط التطبيق");
+    }
+
+    function createPromoAd() {
+      const title = document.getElementById("promoTitleInput").value.trim() || "إعلان عن بينك وبيني";
+      const body = document.getElementById("promoBodyInput").value.trim();
+      if (!body) return;
+      app.promoAds.unshift({ title, body, author: app.profile.name });
+      localStorage.setItem("bb_promo_ads", JSON.stringify(app.promoAds));
+      document.getElementById("promoTitleInput").value = "";
+      document.getElementById("promoBodyInput").value = "";
+      renderPromoAds();
+      showToast("تم نشر إعلان التطبيق");
+    }
+
+    function renderPromoAds() {
+      const box = document.getElementById("promoAdsList");
+      if (!box) return;
+      box.innerHTML = app.promoAds.length ? app.promoAds.map(a => `
+        <div class="feed-item">
+          <strong>${a.title}</strong>
+          <p style="margin:4px 0 0;">${a.body}</p>
+        </div>
+      `).join("") : "";
+    }
+
+    function syncAdminPanel() {
+      renderWalletRequests();
+      renderPromoAds();
+      const locked = document.getElementById("adminLockedNotice");
+      const content = document.getElementById("adminPanelContent");
+      if (!app.isOwner) {
+        locked.classList.remove("hidden");
+        content.classList.add("hidden");
+        return;
+      }
+      locked.classList.add("hidden");
+      content.classList.remove("hidden");
+
+      document.getElementById("adminOwnerEmail").value = app.ownerEmail;
+      document.getElementById("adminPaymentMethods").value = app.paymentMethods;
+      document.getElementById("adminAdReward").value = app.adReward;
+      document.getElementById("adminUnlock18Cost").value = app.unlock18Cost;
+      document.getElementById("adminAdCode").value = app.adCode;
+      document.getElementById("adminDailyQuestionInput").value = app.dailyQuestion;
+      document.getElementById("adminDefaultOptionsInput").value = app.defaultOptions.join(" ، ");
+      renderAdminQuestionsList();
+      renderAdminVipMembers();
+      renderAdminVipRequests();
+    }
+
+    function verifyOwnerAccess() {
+      const val = document.getElementById("unlockOwnerInput").value.trim();
+      if (!val) return;
+      if (isOwnerAccount({ uid: app.uid, email: val, username: val })) {
+        app.ownerEmail = val;
+        app.isOwner = true;
+        app.isVip = true;
+        app.unlocked18 = true;
+        localStorage.setItem("bb_owner_email", val);
+        localStorage.setItem("bb_is_owner", "1");
+        saveEconomy();
+        syncAdminPanel();
+        showToast("تم تفعيل ROYAL VIP للمالك!");
+      } else {
+        showToast("المعرّف غير مطابق لحساب المالك");
+      }
+    }
+
+    function requireOwner() {
+      if (!app.isOwner) {
+        showToast("متاح لحساب المالك فقط");
+        return false;
+      }
+      return true;
+    }
+
+    function saveAdminSettings() {
+      if (!requireOwner()) return;
+      const name = document.getElementById("adminAppName").value.trim();
+      const logo = document.getElementById("adminLogoUrl").value.trim();
+      const ownerInput = document.getElementById("adminOwnerEmail").value.trim();
+      const payVal = document.getElementById("adminPaymentMethods").value.trim();
+      const adReward = Number(document.getElementById("adminAdReward").value);
+      const unlockCost = Number(document.getElementById("adminUnlock18Cost").value);
+      const adCodeVal = document.getElementById("adminAdCode").value.trim();
+
+      if (name) {
+        document.getElementById("appNameDisplay").textContent = name;
+        document.title = name;
+      }
+      if (logo) document.getElementById("appLogo").src = logo;
+      if (ownerInput) {
+        app.ownerEmail = ownerInput;
+        localStorage.setItem("bb_owner_email", ownerInput);
+      }
+      if (payVal) {
+        app.paymentMethods = payVal;
+        localStorage.setItem("bb_payment_methods", payVal);
+      }
+      if (adReward > 0) {
+        app.adReward = adReward;
+        localStorage.setItem("bb_ad_reward", String(adReward));
+      }
+      if (unlockCost >= 0) {
+        app.unlock18Cost = unlockCost;
+        localStorage.setItem("bb_unlock18_cost", String(unlockCost));
+      }
+      app.adCode = adCodeVal;
+      localStorage.setItem("bb_ad_code", adCodeVal);
+      saveEconomy();
+      showToast("تم حفظ الإعدادات!");
+    }
+
+    function grantVipToTargetUser() {
+      if (!requireOwner()) return;
+      const target = document.getElementById("adminTargetUserInput").value.trim();
+      const grantType = document.getElementById("adminGrantTypeSelect").value;
+      if (!target) return;
+
+      const normTarget = target.toLowerCase();
+      const idx = app.vipUsers.findIndex(u => u.target.toLowerCase() === normTarget);
+      const entry = { target, type: grantType, date: new Date().toLocaleString("ar-EG") };
+      if (idx >= 0) app.vipUsers[idx] = entry;
+      else app.vipUsers.unshift(entry);
+
+      if (normTarget === app.uid.toLowerCase() || normTarget === app.ownerEmail.toLowerCase()) {
+        if (grantType === "vip") { app.isVip = true; app.unlocked18 = true; }
+        if (grantType === "gems_100") app.gems += 100;
+        if (grantType === "gems_300") app.gems += 300;
+      }
+
+      document.getElementById("adminTargetUserInput").value = "";
+      saveEconomy();
+      renderAdminVipMembers();
+      showToast(`تم تفعيل ${grantType} للمستخدم ${target}`);
+    }
+
+    function removeVipMember(idx) {
+      if (!requireOwner()) return;
+      app.vipUsers.splice(idx, 1);
+      saveEconomy();
+      renderAdminVipMembers();
+    }
+
+    function renderAdminVipMembers() {
+      const box = document.getElementById("adminVipMembersList");
+      if (!box) return;
+      box.innerHTML = app.vipUsers.length ? app.vipUsers.map((u, idx) => `
+        <div class="option-row" style="justify-content:space-between;">
+          <div><strong>${u.target}</strong> — <span class="vip-badge">${u.type}</span></div>
+          <button class="btn-ghost" onclick="removeVipMember(${idx})">إزالة</button>
+        </div>
+      `).join("") : `<div class="muted">لا يوجد أعضاء VIP مضافون يدوياً بعد.</div>`;
+    }
+
+    function addQuestionToBank() {
+      if (!requireOwner()) return;
+      const qText = document.getElementById("adminNewQuestion").value.trim();
+      if (!qText) return;
+      const cat = document.getElementById("adminQCategory").value;
+      const lvl = document.getElementById("adminQLevel").value;
+      app.questions[cat][lvl].push(qText);
+      localStorage.setItem("bb_questions", JSON.stringify(app.questions));
+      document.getElementById("adminNewQuestion").value = "";
+      renderAdminQuestionsList();
+      showToast("تمت إضافة السؤال!");
+    }
+
+    function deleteQuestionFromBank(cat, lvl, idx) {
+      if (!requireOwner()) return;
+      app.questions[cat][lvl].splice(idx, 1);
+      localStorage.setItem("bb_questions", JSON.stringify(app.questions));
+      renderAdminQuestionsList();
+    }
+
+    function renderAdminQuestionsList() {
+      const cat = document.getElementById("adminQCategory").value;
+      const lvl = document.getElementById("adminQLevel").value;
+      const list = app.questions[cat]?.[lvl] || [];
+      document.getElementById("adminQuestionsList").innerHTML = list.length ? list.map((q, idx) => `
+        <div class="option-row" style="justify-content:space-between;">
+          <span>${q}</span>
+          <button class="btn-ghost" onclick="deleteQuestionFromBank('${cat}','${lvl}',${idx})">حذف</button>
+        </div>
+      `).join("") : `<div class="muted">لا توجد أسئلة في هذا القسم.</div>`;
+    }
+
+    function saveDailyAndOptions() {
+      if (!requireOwner()) return;
+      const dq = document.getElementById("adminDailyQuestionInput").value.trim();
+      const optsRaw = document.getElementById("adminDefaultOptionsInput").value.trim();
+      if (dq) {
+        app.dailyQuestion = dq;
+        localStorage.setItem("bb_daily_question", dq);
+      }
+      if (optsRaw) {
+        const parsed = optsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
+        if (parsed.length) {
+          app.defaultOptions = parsed;
+          localStorage.setItem("bb_default_options", JSON.stringify(parsed));
+        }
+      }
+      renderHeader();
+      showToast("تم التحديث!");
+    }
+
+    function approveVipRequest(idx) {
+      if (!requireOwner()) return;
+      const req = app.vipRequests[idx];
+      if (!req) return;
+      req.status = "مفعّل (VIP)";
+      if (!app.vipUsers.some(u => u.target.toLowerCase() === req.uid.toLowerCase())) {
+        app.vipUsers.unshift({ target: req.uid, type: req.pkg, date: new Date().toLocaleString("ar-EG") });
+      }
+      saveEconomy();
+      localStorage.setItem("bb_vip_requests", JSON.stringify(app.vipRequests));
+      renderAdminVipMembers();
+      renderAdminVipRequests();
+      renderWalletRequests();
+      showToast("تمت الموافقة وتفعيل VIP!");
+    }
+
+    function renderAdminVipRequests() {
+      const box = document.getElementById("adminVipRequestsList");
+      if (!app.vipRequests.length) {
+        box.innerHTML = `<div class="muted">لا توجد طلبات شحن حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = app.vipRequests.map((r, idx) => `
+        <div class="option-row" style="justify-content:space-between;">
+          <div><strong>${r.pkg}</strong> — <span class="muted">${r.ref} (${r.uid})</span></div>
+          <button class="btn-gold" onclick="approveVipRequest(${idx})">تفعيل</button>
+        </div>
+      `).join("");
+    }
+
+    renderHeader();
+    pickRandomQuestion();
+  </script>
+
+  <script>
+    (function () {
+      function forceOpenTab(tabName) {
+        document.querySelectorAll("main > section").forEach(function (sec) {
+          sec.classList.add("hidden");
+          sec.style.display = "none";
+        });
+        var target = document.getElementById("tab-" + tabName);
+        if (target) {
+          target.classList.remove("hidden");
+          target.style.display = "block";
+        }
+        document.querySelectorAll(".bnav-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-tab") === tabName);
+        });
+        try {
+          if (tabName === "feed" && typeof renderFeed === "function") renderFeed();
+          if (tabName === "rooms" && typeof renderRoomView === "function") renderRoomView();
+          if (tabName === "profile" && typeof renderProfileView === "function") renderProfileView();
+          if (tabName === "admin" && typeof syncAdminPanel === "function") syncAdminPanel();
+        } catch (_) {}
+      }
+
+      window.openTab = forceOpenTab;
+
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest(".bnav-btn");
+        if (btn) {
+          var t = btn.getAttribute("data-tab");
+          if (t) {
+            ev.preventDefault();
+            forceOpenTab(t);
+          }
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
