@@ -6,9 +6,9 @@
   <title>بينك وبيني ❤️ | مساحة الصراحة والتفاعل</title>
   <style>
     :root {
-      --bg: #0b070e;
-      --card: #150e1c;
-      --card-2: #1e1428;
+      --bg: #09060c;
+      --card: #140d1b;
+      --card-2: #1e1329;
       --accent: #e11d48;
       --accent-2: #f59e0b;
       --text: #f8fafc;
@@ -20,24 +20,25 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       margin: 0;
-      background: radial-gradient(circle at top, #24102b 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, #271030 0%, var(--bg) 58%);
       color: var(--text);
       min-height: 100vh;
+      padding-bottom: 84px;
     }
 
-    header {
+    header.topbar {
       position: sticky;
       top: 0;
-      z-index: 20;
-      background: rgba(11, 7, 14, 0.88);
-      backdrop-filter: blur(12px);
+      z-index: 25;
+      background: rgba(9, 6, 12, 0.88);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand-box { display: flex; align-items: center; gap: 10px; }
@@ -46,24 +47,23 @@
       object-fit: cover; border: 1px solid var(--accent-2);
       background: var(--card-2);
     }
-    .brand-title { font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; gap: 6px; }
+    .brand-title { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 6px; }
     .vip-badge {
       background: linear-gradient(135deg, #f59e0b, #ea580c);
       color: #09090b;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
     }
 
-    .stats-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pill {
       background: var(--card-2);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      display: flex;
+      font-size: 0.82rem;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
     }
@@ -71,10 +71,10 @@
     button {
       cursor: pointer;
       border: none;
-      border-radius: 10px;
+      border-radius: 11px;
       padding: 9px 14px;
       font-weight: 700;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       transition: transform 0.12s ease, opacity 0.15s ease;
     }
     button:active { transform: scale(0.97); }
@@ -82,44 +82,22 @@
     .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #111; }
     .btn-ghost { background: var(--card-2); color: var(--text); border: 1px solid var(--border); }
 
-    nav.tabs {
-      max-width: 1050px;
-      margin: 16px auto 0;
-      padding: 0 14px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-    .tab-btn {
-      background: var(--card);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 10px 16px;
-      border-radius: 12px;
-      white-space: nowrap;
-    }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: transparent;
-    }
-
     main {
-      max-width: 1050px;
-      margin: 16px auto 40px;
-      padding: 0 14px;
+      max-width: 980px;
+      margin: 14px auto 0;
+      padding: 0 12px;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
     }
 
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
 
     select, input, textarea {
       width: 100%;
@@ -128,16 +106,16 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       margin-top: 6px;
     }
-    textarea { min-height: 75px; resize: vertical; }
+    textarea { min-height: 72px; resize: vertical; }
 
     .question-box {
-      background: linear-gradient(145deg, rgba(225, 29, 72, 0.14), rgba(30, 20, 40, 0.9));
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.15), rgba(30, 19, 41, 0.92));
       border: 1px solid rgba(225, 29, 72, 0.35);
       border-radius: 14px;
-      padding: 16px;
+      padding: 15px;
       margin: 12px 0;
     }
 
@@ -153,6 +131,40 @@
     }
     .option-row input { margin-top: 0; flex: 1; }
 
+    /* شريط الاستوريات بأسلوب إنستغرام */
+    .stories-strip {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .story-bubble {
+      min-width: 78px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .story-ring {
+      width: 64px; height: 64px; border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(45deg, #f59e0b, #e11d48, #9333ea);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-avatar {
+      width: 100%; height: 100%; border-radius: 50%;
+      object-fit: cover; background: var(--card-2);
+      border: 2px solid var(--card);
+    }
+    .story-name { font-size: 0.76rem; color: var(--text); max-width: 78px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .avatar-lg {
+      width: 82px; height: 82px; border-radius: 50%;
+      object-fit: cover; border: 2px solid var(--accent-2);
+      background: var(--card-2);
+    }
+
     .feed-item {
       border-top: 1px solid var(--border);
       padding-top: 14px;
@@ -160,17 +172,86 @@
     }
     .feed-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 
-    .muted { color: var(--muted); font-size: 0.85rem; }
+    .chat-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .msg-bubble {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 9px 12px;
+      max-width: 85%;
+    }
+    .msg-bubble.mine {
+      align-self: flex-start;
+      border-color: rgba(225, 29, 72, 0.45);
+      background: rgba(225, 29, 72, 0.14);
+    }
+    .msg-question {
+      border-color: var(--accent-2);
+      background: rgba(245, 158, 11, 0.12);
+    }
+
+    /* شريط التنقل السفلي */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      background: rgba(14, 9, 20, 0.94);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+    }
+    .bnav-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 0.72rem;
+    }
+    .bnav-btn span.ico { font-size: 1.15rem; }
+    .bnav-btn.active { color: #fff; background: rgba(225, 29, 72, 0.2); }
+
+    /* نافذة عرض الستوري */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.78);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .muted { color: var(--muted); font-size: 0.84rem; }
     .row-flex { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .hidden { display: none !important; }
     .toast {
       position: fixed;
-      bottom: 20px;
-      left: 20px;
+      bottom: 78px;
+      left: 16px;
       background: var(--card-2);
       border: 1px solid var(--accent-2);
       color: var(--text);
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 12px;
       z-index: 99;
       box-shadow: 0 10px 25px rgba(0,0,0,0.45);
@@ -179,7 +260,7 @@
 </head>
 <body>
 
-  <header>
+  <header class="topbar">
     <div class="brand-box">
       <img id="appLogo" class="logo-img" src="https://placehold.co/80x80/1e1428/f59e0b?text=BB" alt="Logo" />
       <div>
@@ -187,43 +268,57 @@
           <span id="appNameDisplay">بينك وبيني ❤️</span>
           <span id="vipBadge" class="vip-badge">VIP ROYAL</span>
         </div>
-        <div class="muted" id="userIdentity">جاري تحميل الهوية...</div>
+        <div class="muted" id="topProfileLine">مرحباً بك</div>
       </div>
     </div>
 
-    <div class="stats-bar">
-      <div class="pill">💎 الجواهر: <strong id="gemsCount">0</strong></div>
-      <button class="btn-ghost" onclick="watchAdForGems()">🎬 إعلان (<span id="adRewardLabel">15</span> 💎)</button>
-      <button class="btn-gold" onclick="openTab('wallet')">👑 شحن / VIP</button>
+    <div class="row-flex">
+      <div class="pill">💎 <strong id="gemsCount">0</strong></div>
+      <button class="btn-ghost" onclick="watchAdForGems()">🎬 +<span id="adRewardLabel">15</span></button>
+      <button class="btn-gold" onclick="openTab('wallet')">👑 VIP</button>
     </div>
   </header>
 
-  <nav class="tabs">
-    <button class="tab-btn active" data-tab="game" onclick="openTab('game')">🎯 غرفة الأسئلة والاختيارات</button>
-    <button class="tab-btn" data-tab="feed" onclick="openTab('feed')">📱 المنشورات والاستوريات</button>
-    <button class="tab-btn" data-tab="ads" onclick="openTab('ads')">📣 إعلانات وترويج التطبيق</button>
-    <button class="tab-btn" data-tab="wallet" onclick="openTab('wallet')">💎 الجواهر والـ VIP</button>
-    <button class="tab-btn" data-tab="admin" onclick="openTab('admin')">⚙️ الإدارة واللوجوهات</button>
-  </nav>
-
   <main>
-    <!-- 1. غرفة الأسئلة -->
+    <!-- شاشة التسجيل والدخول -->
+    <section id="tab-auth" class="card hidden">
+      <h2>تسجيل الدخول / إنشاء هوية سريعة</h2>
+      <p class="muted">اكتب اسمك وبريدك (أو استخدم حسابك Kirolosa738 لفتح صلاحيات المالك كاملة)، أو اضغط دخول سريع.</p>
+      <div class="grid-2">
+        <div>
+          <label class="muted">الاسم الظاهر</label>
+          <input id="authNameInput" placeholder="مثال: كيرلس أو اسمك المستعار" />
+        </div>
+        <div>
+          <label class="muted">البريد أو المعرّف</label>
+          <input id="authEmailInput" placeholder="Kirolosa738 أو name@example.com" />
+        </div>
+        <div>
+          <label class="muted">السن (اختياري)</label>
+          <input id="authAgeInput" type="number" min="13" max="99" placeholder="24" />
+        </div>
+        <div>
+          <label class="muted">ملاحظة عنك</label>
+          <input id="authBioInput" placeholder="اكتب جملة تعبر عنك..." />
+        </div>
+      </div>
+      <div class="row-flex" style="margin-top: 14px;">
+        <button class="btn-primary" onclick="saveAuthProfile()">حفظ والدخول</button>
+        <button class="btn-ghost" onclick="quickGuestLogin()">دخول سريع كزائر</button>
+      </div>
+    </section>
+
+    <!-- 1. الرئيسية / الأسئلة والاختيارات -->
     <section id="tab-game" class="card">
       <div class="row-flex" style="justify-content: space-between;">
         <div>
           <h2 style="margin:0;">الأسئلة والاختيارات التفاعلية</h2>
-          <div class="muted">اختر النوع والمستوى، أو اضغط سؤال عشوائي — وعدّل الاختيارات زي ما تحب</div>
+          <div class="muted">اختر النوع والمستوى، أو اضغط سؤال عشوائي — وعدّل الاختيارات بسهولة</div>
         </div>
-        <div class="row-flex">
-          <label class="pill" style="cursor:pointer;">
-            <input type="checkbox" id="include18Toggle" onchange="renderCurrentQuestion()" style="width:auto; margin:0;" />
-            تضمين +18 (للبالغين)
-          </label>
-          <button class="btn-primary" onclick="pickRandomQuestion()">🎲 سؤال عشوائي</button>
-        </div>
+        <button class="btn-primary" onclick="pickRandomQuestion()">🎲 سؤال عشوائي</button>
       </div>
 
-      <div class="grid-2" style="margin-top: 14px;">
+      <div class="grid-2" style="margin-top: 12px;">
         <div>
           <label class="muted">نوع السؤال</label>
           <select id="categorySelect" onchange="pickRandomQuestion()">
@@ -240,156 +335,206 @@
             <option value="level1">المستوى 1: خفيف وتعارف</option>
             <option value="level2">المستوى 2: متوسط وأوضح</option>
             <option value="level3">المستوى 3: عميق</option>
-            <option value="adult18">المستوى +18: جريء وعلاقات (تكلفة فتح: <span id="unlock18CostLabel">25</span> 💎)</option>
+            <option value="adult18">المستوى +18: جريء وعلاقات (فتح: <span id="unlock18CostLabel">25</span> 💎)</option>
           </select>
         </div>
       </div>
 
       <div class="question-box">
         <div class="muted" id="qMeta">النوع • المستوى</div>
-        <h3 id="qText" style="margin: 8px 0 0; font-size: 1.15rem;">اضغط "سؤال عشوائي" للبدء</h3>
+        <h3 id="qText" style="margin: 8px 0 0; font-size: 1.12rem;">اضغط "سؤال عشوائي" للبدء</h3>
       </div>
 
       <div>
         <div class="row-flex" style="justify-content: space-between;">
-          <strong>الاختيارات (يمكنك التحديد أو التعديل أو الإضافة)</strong>
+          <strong>الاختيارات (تحديد / تعديل / إضافة)</strong>
           <button class="btn-ghost" onclick="addCustomOption()">+ إضافة اختيار</button>
         </div>
         <div id="optionsContainer"></div>
       </div>
 
-      <div style="margin-top: 14px;">
-        <label class="muted">إجابة كتابية أو تعليق إضافي (اختياري)</label>
-        <textarea id="freeAnswerInput" placeholder="اكتب إجابتك أو رأيك هنا..."></textarea>
+      <div style="margin-top: 12px;">
+        <label class="muted">إجابة كتابية أو ملاحظة (اختياري)</label>
+        <textarea id="freeAnswerInput" placeholder="اكتب إجابتك هنا..."></textarea>
       </div>
 
-      <div class="row-flex" style="margin-top: 12px;">
+      <div class="row-flex" style="margin-top: 10px;">
         <button class="btn-primary" onclick="submitAnswer()">إرسال الإجابة</button>
-        <button class="btn-ghost" onclick="pickRandomQuestion()">تخطي / سؤال تالي</button>
+        <button class="btn-ghost" onclick="pickRandomQuestion()">تخطي</button>
       </div>
 
-      <div id="answersLog" style="margin-top: 16px;"></div>
+      <div id="answersLog" style="margin-top: 14px;"></div>
     </section>
 
-    <!-- 2. المنشورات والاستوريات + سؤال اليوم -->
+    <!-- 2. المنشورات والستوري بأسلوب إنستغرام وفيسبوك -->
     <section id="tab-feed" class="card hidden">
-      <div class="card" style="background: var(--card-2); margin-bottom: 16px;">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 10px;">
+        <strong>الستوريات</strong>
+        <button class="btn-ghost" onclick="openTab('profile')">+ رفع ستوري من بروفايلي</button>
+      </div>
+      <div id="storiesStrip" class="stories-strip"></div>
+
+      <div class="card" style="background: var(--card-2); margin: 14px 0;">
         <strong>🌟 سؤال اليوم العام</strong>
-        <p id="dailyQuestionText" style="margin: 6px 0 10px;">إيه أكتر حاجة بتخلي يومك يبدأ بمزاج حلو؟</p>
+        <p id="dailyQuestionText" style="margin: 6px 0 8px;">إيه أكتر حاجة بتخلي يومك يبدأ بمزاج حلو؟</p>
         <div class="row-flex">
           <input id="dailyVoteInput" placeholder="اكتب مشاركتك في سؤال اليوم..." style="flex:1; margin:0;" />
           <button class="btn-gold" onclick="submitDailyAnswer()">شارك (+5 💎)</button>
         </div>
-        <div id="dailyAnswersList" class="muted" style="margin-top: 10px;"></div>
+        <div id="dailyAnswersList" class="muted" style="margin-top: 8px;"></div>
       </div>
 
-      <h3>الاستوريات السريعة (24 ساعة)</h3>
-      <div class="row-flex" style="margin-bottom: 14px;">
-        <input id="storyInput" placeholder="اكتب ستوري سريع..." style="flex:1; margin:0;" />
-        <button class="btn-primary" onclick="addStory()">نشر ستوري</button>
+      <h3>المنشورات</h3>
+      <input id="postTitleInput" placeholder="عنوان أو تصنيف المنشور (مثال: رأي / فضفضة / لحظة)" />
+      <textarea id="postBodyInput" placeholder="اكتب منشوراً جديداً..."></textarea>
+      <div class="row-flex" style="margin-top: 8px;">
+        <button class="btn-primary" onclick="addPost()">نشر المنشور</button>
       </div>
-      <div id="storiesContainer" class="row-flex" style="margin-bottom: 20px;"></div>
-
-      <h3>المنشورات والتفاعل</h3>
-      <div class="row-flex">
-        <input id="postTitleInput" placeholder="عنوان أو نوع المنشور (مثلاً: فضفضة / رأي / استور)" style="flex:1; margin:0;" />
-        <button class="btn-primary" onclick="addPost()">نشر بوست</button>
-      </div>
-      <textarea id="postBodyInput" placeholder="اكتب منشورك هنا..."></textarea>
-      <div id="postsContainer" style="margin-top: 16px;"></div>
+      <div id="postsContainer" style="margin-top: 14px;"></div>
     </section>
 
-    <!-- 3. إعلانات وترويج التطبيق -->
-    <section id="tab-ads" class="card hidden">
-      <h2>📣 إعلانات ونشر التطبيق</h2>
-      <p class="muted">انشر إعلانك أو شارك رابط التطبيق عشان الناس تعرفه وتدخل تجرب الغرف والمنشورات.</p>
-
-      <div class="card" style="background: var(--card-2); margin-bottom: 14px;">
-        <strong>🔗 رابط مشاركة التطبيق السريع</strong>
-        <div class="row-flex" style="margin-top: 8px;">
-          <input id="shareAppLinkInput" readonly />
-          <button class="btn-gold" onclick="copyShareLink()">نسخ الرابط</button>
-        </div>
-      </div>
-
-      <div class="card" style="background: var(--card-2); margin-bottom: 14px;">
-        <h3>إنشاء إعلان / حملة ترويجية للتطبيق</h3>
-        <div class="grid-2">
-          <div>
-            <label class="muted">عنوان الإعلان</label>
-            <input id="promoTitleInput" placeholder="مثال: تعال جرب أسئلة الصراحة والتحديات في بينك وبيني" />
-          </div>
-          <div>
-            <label class="muted">نوع الحملة</label>
-            <select id="promoTierSelect">
-              <option value="standard">إعلان عادي (مجاني)</option>
-              <option value="boosted">إعلان مميز / مثبت (تكلفة: 20 💎)</option>
-            </select>
-          </div>
-        </div>
-        <textarea id="promoBodyInput" placeholder="اكتب نص الإعلان أو الفكرة اللي تجذب الناس تدخل التطبيق..."></textarea>
-        <button class="btn-primary" style="margin-top: 10px;" onclick="createPromoAd()">نشر الإعلان</button>
-      </div>
-
-      <div id="promoAdsList"></div>
-    </section>
-
-    <!-- 4. الجواهر والـ VIP -->
-    <section id="tab-wallet" class="card hidden">
-      <h2>💎 الجواهر وترقية VIP</h2>
-      <p class="muted">طريقتان متاحتان: جمع الجواهر من الإعلانات والمهام، أو طلب شحن / ترقية VIP.</p>
+    <!-- 3. الرسائل والغرف الخاصة + الأسئلة داخل الغرفة -->
+    <section id="tab-rooms" class="card hidden">
+      <h2>💬 الرسائل والغرف الخاصة</h2>
+      <p class="muted">أنشئ غرفة خاصة وشارك الكود مع الطرف التاني، أو ادخل بكود غرفة موجود واسحب أسئلة جوه الشات.</p>
 
       <div class="grid-2">
         <div class="card" style="background: var(--card-2);">
-          <h3>الطريقة الأولى: جمع الجواهر مجاناً</h3>
-          <p class="muted">شاهد إعلاناً أو أكمل مهمة سريعة لإضافة جواهر لرصيدك.</p>
-          <button class="btn-primary" onclick="watchAdForGems()">🎬 مشاهدة إعلان (+<span id="adRewardCardLabel">15</span> جوهرة)</button>
+          <h3>إنشاء غرفة جديدة</h3>
+          <input id="newRoomNameInput" placeholder="اسم الغرفة (اختياري، مثال: سهرتنا)" />
+          <button class="btn-primary" style="margin-top: 10px;" onclick="createPrivateRoom()">+ إنشاء غرفة وتوليد كود</button>
         </div>
 
         <div class="card" style="background: var(--card-2);">
-          <h3>الطريقة الثانية: شحن / تحويل إلى VIP</h3>
-          <p class="muted">حوّل قيمة الباقة ثم اكتب رقم العملية أو وسيلة التحويل لتفعيل باقتك.</p>
-          <div class="pill" style="margin-bottom: 10px; border-radius: 12px;">
-            💳 وسائل التحويل: <strong id="paymentMethodsDisplay">فودافون كاش / إنستا باي — راسل الإدارة لإتمام التحويل</strong>
+          <h3>الانضمام بكود الغرفة</h3>
+          <input id="joinRoomCodeInput" placeholder="اكتب كود الغرفة مثل: BB-4821" />
+          <button class="btn-gold" style="margin-top: 10px;" onclick="joinPrivateRoom()">دخول الغرفة</button>
+        </div>
+      </div>
+
+      <div id="activeRoomPanel" class="card hidden" style="background: var(--card-2); margin-top: 14px;">
+        <div class="row-flex" style="justify-content: space-between;">
+          <div>
+            <strong id="roomTitleDisplay">غرفة خاصة</strong>
+            <div class="muted">الكود: <strong id="roomCodeDisplay">---</strong></div>
           </div>
+          <div class="row-flex">
+            <button class="btn-ghost" onclick="copyRoomCode()">نسخ الكود</button>
+            <button class="btn-gold" onclick="sendQuestionIntoRoom()">🎲 إرسال سؤال للغرفة</button>
+          </div>
+        </div>
+
+        <div id="roomMessagesBox" class="chat-box"></div>
+
+        <div class="row-flex">
+          <input id="roomMsgInput" placeholder="اكتب رسالة خاصة داخل الغرفة..." style="flex:1; margin:0;" />
+          <button class="btn-primary" onclick="sendRoomMessage()">إرسال</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. الصفحة الشخصية (البروفايل) + تعديل البيانات + رفع الستوري -->
+    <section id="tab-profile" class="card hidden">
+      <div class="row-flex" style="justify-content: space-between;">
+        <div class="row-flex">
+          <img id="profileAvatarPreview" class="avatar-lg" src="https://placehold.co/120x120/1e1428/f59e0b?text=ME" alt="Avatar" />
+          <div>
+            <h2 id="profileNameHeading" style="margin:0;">مستخدم بينك وبيني</h2>
+            <div class="muted" id="profileMetaHeading">السن: غير محدد • <span id="profileUidHeading"></span></div>
+            <p id="profileBioHeading" style="margin: 6px 0 0;">أهلاً بك في صفحتي الشخصية.</p>
+          </div>
+        </div>
+        <button class="btn-ghost" onclick="openTab('auth')">تبديل / تسجيل حساب</button>
+      </div>
+
+      <div class="card" style="background: var(--card-2); margin-top: 14px;">
+        <h3>تعديل بياناتي الشخصية</h3>
+        <div class="grid-2">
+          <div>
+            <label class="muted">الاسم</label>
+            <input id="editProfileName" />
+          </div>
+          <div>
+            <label class="muted">السن</label>
+            <input id="editProfileAge" type="number" min="13" max="99" />
+          </div>
+          <div>
+            <label class="muted">رابط صورة شخصية (أو ارفع صورة من جهازك)</label>
+            <input id="editProfileAvatarUrl" placeholder="https://..." />
+          </div>
+          <div>
+            <label class="muted">رفع صورة من الجهاز</label>
+            <input id="editProfileAvatarFile" type="file" accept="image/*" onchange="handleAvatarFileUpload(event)" />
+          </div>
+        </div>
+        <label class="muted" style="display:block; margin-top: 10px;">ملاحظة / نبذة عني</label>
+        <textarea id="editProfileBio" placeholder="اكتب ملاحظة أو نبذة تعريفية عنك..."></textarea>
+        <button class="btn-primary" style="margin-top: 10px;" onclick="saveProfileEdits()">حفظ تعديلات البروفايل</button>
+      </div>
+
+      <div class="card" style="background: var(--card-2); margin-top: 14px;">
+        <h3>⚡ رفع ستوري جديد من صفحتي</h3>
+        <div class="row-flex">
+          <input id="profileStoryTextInput" placeholder="اكتب نص الستوري..." style="flex:1; margin:0;" />
+          <input id="profileStoryImageFile" type="file" accept="image/*" style="max-width:220px; margin:0;" onchange="handleStoryFileUpload(event)" />
+          <button class="btn-gold" onclick="publishStoryFromProfile()">نشر الستوري</button>
+        </div>
+        <div id="profileStoryImageStatus" class="muted" style="margin-top:6px;"></div>
+      </div>
+    </section>
+
+    <!-- 5. الإدارة وVIP والعملات والإعلانات -->
+    <section id="tab-admin" class="card hidden">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 12px;">
+        <div>
+          <h2 style="margin:0;">💎 الجواهر، الإعلانات، وإدارة المالك</h2>
+          <div class="muted">تحكم كامل لحساب المالك (Kirolosa738) + شحن VIP ونشر التطبيق للجميع</div>
+        </div>
+        <span class="vip-badge">VIP & ADMIN</span>
+      </div>
+
+      <!-- قسم الجواهر والشحن والإعلانات المتاح للجميع -->
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="card" style="background: var(--card-2);">
+          <h3>جمع الجواهر والشحن VIP</h3>
+          <p class="muted">وسائل التحويل: <strong id="paymentMethodsDisplay">فودافون كاش / إنستا باي</strong></p>
           <select id="vipPackageSelect">
             <option value="vip_monthly">باقة VIP شهرية — فتح كل المستويات + إزالة الإعلانات</option>
             <option value="gems_100">شحن 100 جوهرة</option>
             <option value="gems_300">شحن 300 جوهرة</option>
           </select>
-          <input id="paymentRefInput" placeholder="رقم العملية أو وسيلة التحويل (مثال: فودافون كاش / إنستا باي)" />
-          <button class="btn-gold" style="margin-top: 10px;" onclick="requestVipUpgrade()">إرسال طلب الشحن / VIP</button>
+          <input id="paymentRefInput" placeholder="رقم العملية أو وسيلة التحويل" />
+          <div class="row-flex" style="margin-top: 10px;">
+            <button class="btn-gold" onclick="requestVipUpgrade()">إرسال طلب VIP / شحن</button>
+            <button class="btn-ghost" onclick="copyShareLink()">نسخ رابط التطبيق</button>
+          </div>
+          <div id="vipRequestsLog" style="margin-top: 10px;"></div>
+        </div>
+
+        <div class="card" style="background: var(--card-2);">
+          <h3>📣 إعلان ونشر التطبيق</h3>
+          <input id="promoTitleInput" placeholder="عنوان إعلان للتعريف بالتطبيق" />
+          <textarea id="promoBodyInput" placeholder="اكتب جملة جذابة لتعريف الناس بالتطبيق..."></textarea>
+          <button class="btn-primary" style="margin-top: 8px;" onclick="createPromoAd()">نشر إعلان التطبيق</button>
+          <div id="promoAdsList" style="margin-top: 10px;"></div>
         </div>
       </div>
 
-      <!-- مكان إعلاني خارجي جاهز (يختفي تلقائياً لأصحاب VIP) -->
-      <div id="adBannerSlot" class="card" style="background: var(--card-2); margin-top: 14px; text-align: center;">
-        <div class="muted">مساحة إعلانية (AdSense / Adsterra)</div>
-        <div id="adSlotContent" style="margin-top: 6px;">إعلان مميز — أضف كود الإعلان من لوحة الإدارة أو اشحن VIP لإزالة الإعلانات</div>
+      <div id="adBannerSlot" class="card" style="background: var(--card-2); margin-bottom: 14px; text-align: center;">
+        <div class="muted">مساحة إعلانية</div>
+        <div id="adSlotContent" style="margin-top: 6px;">إعلان مميز — اشحن VIP لإزالة الإعلانات</div>
       </div>
 
-      <div id="vipRequestsLog" style="margin-top: 16px;"></div>
-    </section>
-
-    <!-- 5. لوحة التحكم الكاملة للمالك (Kirolosa738) -->
-    <section id="tab-admin" class="card hidden">
-      <div class="row-flex" style="justify-content: space-between;">
-        <div>
-          <h2 style="margin:0;">👑 مركز التحكم الكامل للمالك</h2>
-          <div class="muted">مخصص لحساب المالك فقط — تحكم في الإعدادات، الأسئلة، سؤال اليوم، ومنح وترقية VIP</div>
-        </div>
-        <span class="vip-badge">OWNER CONTROL</span>
-      </div>
-
-      <div id="adminLockedNotice" class="card hidden" style="background: var(--card-2); margin-top: 14px;">
-        <strong>🔒 هذه اللوحة مخصصة لحساب المالك (Kirolosa738) فقط.</strong>
+      <!-- لوحة التحكم الخاصة بالمالك فقط -->
+      <div id="adminLockedNotice" class="card hidden" style="background: var(--card-2);">
+        <strong>🔒 لوحة إعدادات المالك مخصصة لحساب `Kirolosa738` فقط.</strong>
         <div class="row-flex" style="margin-top: 10px;">
           <input id="unlockOwnerInput" placeholder="أدخل بريدك أو معرّف المالك لتأكيد الدخول..." style="flex:1; margin:0;" />
           <button class="btn-gold" onclick="verifyOwnerAccess()">تأكيد الدخول</button>
         </div>
       </div>
 
-      <div id="adminPanelContent" style="margin-top: 16px;">
+      <div id="adminPanelContent">
         <div class="card" style="background: var(--card-2); margin-bottom: 14px;">
           <h3>1. إعدادات التطبيق واللوجو والعملات والتحويل والإعلانات</h3>
           <div class="grid-2">
@@ -398,30 +543,30 @@
               <input id="adminAppName" value="بينك وبيني ❤️" />
             </div>
             <div>
-              <label class="muted">رابط اللوجو (شعار التطبيق أو شعارك)</label>
+              <label class="muted">رابط اللوجو</label>
               <input id="adminLogoUrl" placeholder="https://..." />
             </div>
             <div>
-              <label class="muted">بريد / معرّف المالك (ROYAL VIP)</label>
-              <input id="adminOwnerEmail" placeholder="Kirolosa738 أو email@example.com" />
+              <label class="muted">بريد / معرّف المالك</label>
+              <input id="adminOwnerEmail" placeholder="Kirolosa738" />
             </div>
             <div>
-              <label class="muted">وسائل الدفع والتحويل (فودافون كاش / إنستا باي)</label>
-              <input id="adminPaymentMethods" placeholder="مثال: فودافون كاش 010... / إنستا باي..." />
+              <label class="muted">وسائل الدفع (فودافون كاش / إنستا باي)</label>
+              <input id="adminPaymentMethods" />
             </div>
             <div>
-              <label class="muted">مكافأة الإعلان (جواهر) / تكلفة فتح +18</label>
+              <label class="muted">مكافأة الإعلان / تكلفة فتح +18</label>
               <div class="row-flex">
-                <input id="adminAdReward" type="number" value="15" style="flex:1; margin:0;" title="مكافأة الإعلان" />
-                <input id="adminUnlock18Cost" type="number" value="25" style="flex:1; margin:0;" title="تكلفة فتح +18" />
+                <input id="adminAdReward" type="number" value="15" style="flex:1; margin:0;" />
+                <input id="adminUnlock18Cost" type="number" value="25" style="flex:1; margin:0;" />
               </div>
             </div>
             <div>
-              <label class="muted">كود الإعلان (HTML / Script) أو رابط إعلان مباشر</label>
-              <textarea id="adminAdCode" placeholder="الصق كود AdSense/Adsterra هنا أو رابط إعلان مباشر..."></textarea>
+              <label class="muted">كود إعلان أو رابط مباشر</label>
+              <textarea id="adminAdCode" placeholder="الصق كود الإعلان أو الرابط هنا..."></textarea>
             </div>
           </div>
-          <button class="btn-primary" style="margin-top: 12px;" onclick="saveAdminSettings()">حفظ كل الإعدادات</button>
+          <button class="btn-primary" style="margin-top: 10px;" onclick="saveAdminSettings()">حفظ الإعدادات</button>
         </div>
 
         <div class="card" style="background: var(--card-2); margin-bottom: 14px;">
@@ -447,48 +592,76 @@
               </select>
             </div>
           </div>
-          <input id="adminNewQuestion" placeholder="اكتب السؤال الجديد لإضافته..." />
+          <input id="adminNewQuestion" placeholder="اكتب السؤال الجديد..." />
           <div class="row-flex" style="margin-top: 10px;">
             <button class="btn-gold" onclick="addQuestionToBank()">+ إضافة السؤال</button>
-            <button class="btn-ghost" onclick="renderAdminQuestionsList()">عرض أسئلة القسم المختار</button>
+            <button class="btn-ghost" onclick="renderAdminQuestionsList()">عرض أسئلة القسم</button>
           </div>
-          <div id="adminQuestionsList" style="margin-top: 12px;"></div>
+          <div id="adminQuestionsList" style="margin-top: 10px;"></div>
         </div>
 
         <div class="card" style="background: var(--card-2); margin-bottom: 14px;">
           <h3>3. سؤال اليوم العام والاختيارات الافتراضية</h3>
-          <label class="muted">نص سؤال اليوم العام</label>
-          <input id="adminDailyQuestionInput" placeholder="اكتب سؤال اليوم الجديد..." />
-          <label class="muted" style="display:block; margin-top:10px;">الاختيارات الافتراضية (افصل بينها بفاصلة ،)</label>
-          <input id="adminDefaultOptionsInput" placeholder="أوافق بشدة ، حسب الموقف ، لا أميل لذلك" />
+          <input id="adminDailyQuestionInput" placeholder="نص سؤال اليوم العام..." />
+          <input id="adminDefaultOptionsInput" placeholder="الاختيارات الافتراضية مفصولة بفاصلة ،" style="margin-top: 8px;" />
           <button class="btn-primary" style="margin-top: 10px;" onclick="saveDailyAndOptions()">تحديث سؤال اليوم والاختيارات</button>
         </div>
 
         <div class="card" style="background: var(--card-2);">
-          <h3>4. إضافة وترقية VIP لأي مستخدم + إدارة طلبات الشحن</h3>
-          <div class="grid-2" style="margin-bottom: 12px;">
-            <div>
-              <label class="muted">معرّف المستخدم (UID) أو بريده الإلكتروني</label>
-              <input id="adminTargetUserInput" placeholder="مثال: usr_1234abcd أو user@gmail.com" />
-            </div>
-            <div>
-              <label class="muted">نوع الترقية / المنح</label>
-              <div class="row-flex">
-                <select id="adminGrantTypeSelect" style="flex:1; margin:0;">
-                  <option value="vip">ترقية إلى VIP</option>
-                  <option value="gems_100">منح 100 جوهرة</option>
-                  <option value="gems_300">منح 300 جوهرة</option>
-                </select>
-                <button class="btn-gold" onclick="grantVipToTargetUser()">تفعيل الآن</button>
-              </div>
+          <h3>4. إضافة وترقية VIP لأي مستخدم + طلبات الشحن</h3>
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <input id="adminTargetUserInput" placeholder="معرّف المستخدم (UID) أو بريده الإلكتروني" />
+            <div class="row-flex">
+              <select id="adminGrantTypeSelect" style="flex:1; margin:0;">
+                <option value="vip">ترقية إلى VIP</option>
+                <option value="gems_100">منح 100 جوهرة</option>
+                <option value="gems_300">منح 300 جوهرة</option>
+              </select>
+              <button class="btn-gold" onclick="grantVipToTargetUser()">تفعيل الآن</button>
             </div>
           </div>
-          <div id="adminVipMembersList" style="margin-bottom: 14px;"></div>
+          <div id="adminVipMembersList" style="margin-bottom: 12px;"></div>
           <div id="adminVipRequestsList" class="muted">لا توجد طلبات شحن معلقة حالياً.</div>
         </div>
       </div>
     </section>
   </main>
+
+  <!-- عارض الستوري -->
+  <div id="storyModal" class="modal-backdrop hidden" onclick="closeStoryModal(event)">
+    <div class="card" style="max-width: 420px; width: 100%; text-align: center;" onclick="event.stopPropagation()">
+      <div class="row-flex" style="justify-content: space-between; margin-bottom: 10px;">
+        <strong id="modalStoryAuthor">ستوري</strong>
+        <button class="btn-ghost" onclick="closeStoryModal()">إغلاق ✕</button>
+      </div>
+      <img id="modalStoryImg" class="hidden" style="width:100%; max-height:260px; object-fit:cover; border-radius:12px; margin-bottom:10px;" alt="Story" />
+      <p id="modalStoryText" style="font-size:1.05rem; margin: 8px 0;"></p>
+    </div>
+  </div>
+
+  <!-- شريط التنقل السفلي -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" data-tab="game" onclick="openTab('game')">
+      <span class="ico">🎯</span>
+      <span>الأسئلة</span>
+    </button>
+    <button class="bnav-btn" data-tab="feed" onclick="openTab('feed')">
+      <span class="ico">📱</span>
+      <span>المنشورات</span>
+    </button>
+    <button class="bnav-btn" data-tab="rooms" onclick="openTab('rooms')">
+      <span class="ico">💬</span>
+      <span>الغرف</span>
+    </button>
+    <button class="bnav-btn" data-tab="profile" onclick="openTab('profile')">
+      <span class="ico">👤</span>
+      <span>حسابي</span>
+    </button>
+    <button class="bnav-btn" data-tab="admin" onclick="openTab('admin')">
+      <span class="ico">👑</span>
+      <span>الإدارة/VIP</span>
+    </button>
+  </nav>
 
   <div id="toast" class="toast hidden"></div>
 
@@ -564,7 +737,7 @@
       });
     }
 
-    function initUser() {
+    function initApp() {
       let uid = localStorage.getItem("bb_uid");
       if (!uid) {
         uid = "usr_" + Math.random().toString(36).slice(2, 10);
@@ -585,9 +758,17 @@
 
       const isVip = Boolean(isOwner || matchedGrantedVip || localStorage.getItem("bb_is_vip") === "1");
 
+      const profile = JSON.parse(localStorage.getItem("bb_profile") || "null") || {
+        name: isOwner ? "Kirolos (Owner)" : "مستخدم جديد",
+        age: "",
+        avatar: "https://placehold.co/120x120/1e1428/f59e0b?text=BB",
+        bio: "أهلاً بك في مساحة الصراحة والتفاعل."
+      };
+
       const state = {
         uid,
         ownerEmail: savedEmail,
+        profile,
         isOwner,
         isVip,
         gems: Number(localStorage.getItem("bb_gems") ?? (isOwner ? 9999 : 30)),
@@ -603,23 +784,27 @@
         stories: JSON.parse(localStorage.getItem("bb_stories") || "[]"),
         dailyAnswers: JSON.parse(localStorage.getItem("bb_daily_answers") || "[]"),
         vipRequests: JSON.parse(localStorage.getItem("bb_vip_requests") || "[]"),
-        vipUsers
+        vipUsers,
+        promoAds: JSON.parse(localStorage.getItem("bb_promo_ads") || "[]"),
+        rooms: JSON.parse(localStorage.getItem("bb_rooms") || "{}"),
+        activeRoomCode: localStorage.getItem("bb_active_room") || ""
       };
 
       localStorage.setItem("bb_questions", JSON.stringify(state.questions));
       return state;
     }
 
-    const app = initUser();
+    const app = initApp();
     let currentQuestion = { category: "honesty", level: "level1", text: "", options: [...app.defaultOptions] };
     let selectedOptions = new Set();
+    let pendingStoryImage = "";
 
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2800);
+      window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
     }
 
     function saveEconomy() {
@@ -642,28 +827,21 @@
 
       slot.classList.remove("hidden");
       if (!app.adCode) {
-        content.innerHTML = "إعلان مميز — أضف كود الإعلان من لوحة الإدارة أو اشحن VIP لإزالة الإعلانات";
+        content.innerHTML = "إعلان مميز — اشحن VIP لإزالة الإعلانات";
         return;
       }
 
       if (app.adCode.trim().startsWith("http")) {
-        content.innerHTML = `<a href="${app.adCode.trim()}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="display:inline-block; text-decoration:none;">افتح الإعلان الآن</a>`;
+        content.innerHTML = `<a href="${app.adCode.trim()}" target="_blank" rel="noopener noreferrer" class="btn-gold" style="display:inline-block; text-decoration:none;">افتح الإعلان</a>`;
       } else {
         content.innerHTML = app.adCode;
-        content.querySelectorAll("script").forEach((oldScript) => {
-          const newScript = document.createElement("script");
-          Array.from(oldScript.attributes).forEach((attr) => newScript.setAttribute(attr.name, attr.value));
-          newScript.textContent = oldScript.textContent;
-          oldScript.replaceWith(newScript);
-        });
       }
     }
 
     function renderHeader() {
       document.getElementById("gemsCount").textContent = app.isOwner ? "∞" : app.gems;
-      document.getElementById("userIdentity").textContent = `الحساب: ${app.ownerEmail} (${app.uid})`;
+      document.getElementById("topProfileLine").textContent = `${app.profile.name} • ${app.ownerEmail}`;
       document.getElementById("adRewardLabel").textContent = app.adReward;
-      document.getElementById("adRewardCardLabel").textContent = app.adReward;
       document.getElementById("unlock18CostLabel").textContent = app.unlock18Cost;
       document.getElementById("dailyQuestionText").textContent = app.dailyQuestion;
 
@@ -671,25 +849,160 @@
       if (payEl) payEl.textContent = app.paymentMethods;
 
       const badge = document.getElementById("vipBadge");
-      if (app.isOwner) {
-        badge.textContent = "👑 ROYAL VIP (مالك)";
-      } else if (app.isVip) {
-        badge.textContent = "⭐ VIP";
-      } else {
-        badge.textContent = "عضو عادي";
-      }
+      if (app.isOwner) badge.textContent = "👑 ROYAL VIP";
+      else if (app.isVip) badge.textContent = "⭐ VIP";
+      else badge.textContent = "عضو";
+
       renderAdSlot();
+      renderProfileView();
     }
 
     function openTab(tabName) {
       document.querySelectorAll("main > section").forEach(sec => sec.classList.add("hidden"));
       document.getElementById("tab-" + tabName)?.classList.remove("hidden");
-      document.querySelectorAll(".tab-btn").forEach(btn => {
+      document.querySelectorAll(".bnav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.tab === tabName);
       });
+
       if (tabName === "feed") renderFeed();
-      if (tabName === "wallet") renderWallet();
+      if (tabName === "rooms") renderRoomView();
+      if (tabName === "profile") renderProfileView();
       if (tabName === "admin") syncAdminPanel();
+      if (tabName === "auth") {
+        document.getElementById("authNameInput").value = app.profile.name;
+        document.getElementById("authEmailInput").value = app.ownerEmail;
+        document.getElementById("authAgeInput").value = app.profile.age || "";
+        document.getElementById("authBioInput").value = app.profile.bio || "";
+      }
+    }
+
+    function saveAuthProfile() {
+      const name = document.getElementById("authNameInput").value.trim() || "مستخدم";
+      const email = document.getElementById("authEmailInput").value.trim() || app.ownerEmail;
+      const age = document.getElementById("authAgeInput").value.trim();
+      const bio = document.getElementById("authBioInput").value.trim();
+
+      app.profile.name = name;
+      app.profile.age = age;
+      if (bio) app.profile.bio = bio;
+      app.ownerEmail = email;
+      localStorage.setItem("bb_profile", JSON.stringify(app.profile));
+      localStorage.setItem("bb_owner_email", email);
+
+      const becameOwner = isOwnerAccount({ uid: app.uid, email, username: name });
+      if (becameOwner) {
+        app.isOwner = true;
+        app.isVip = true;
+        app.unlocked18 = true;
+        localStorage.setItem("bb_is_owner", "1");
+      } else if (isGrantedVip(app.uid, email, app.vipUsers)) {
+        app.isVip = true;
+        app.unlocked18 = true;
+      }
+
+      saveEconomy();
+      openTab("game");
+      showToast("تم حفظ الحساب بنجاح!");
+    }
+
+    function quickGuestLogin() {
+      app.profile.name = "زائر " + app.uid.slice(-4);
+      localStorage.setItem("bb_profile", JSON.stringify(app.profile));
+      renderHeader();
+      openTab("game");
+      showToast("تم الدخول السريع كزائر");
+    }
+
+    function renderProfileView() {
+      document.getElementById("profileAvatarPreview").src = app.profile.avatar || "https://placehold.co/120x120/1e1428/f59e0b?text=BB";
+      document.getElementById("profileNameHeading").textContent = app.profile.name;
+      document.getElementById("profileMetaHeading").innerHTML =
+        `السن: ${app.profile.age || "غير محدد"} • <span id="profileUidHeading">${app.uid}</span>`;
+      document.getElementById("profileBioHeading").textContent = app.profile.bio || "أهلاً بك في صفحتي الشخصية.";
+
+      document.getElementById("editProfileName").value = app.profile.name;
+      document.getElementById("editProfileAge").value = app.profile.age || "";
+      document.getElementById("editProfileAvatarUrl").value = app.profile.avatar.startsWith("data:") ? "" : app.profile.avatar;
+      document.getElementById("editProfileBio").value = app.profile.bio || "";
+    }
+
+    function handleAvatarFileUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        app.profile.avatar = reader.result;
+        document.getElementById("profileAvatarPreview").src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function saveProfileEdits() {
+      const name = document.getElementById("editProfileName").value.trim() || app.profile.name;
+      const age = document.getElementById("editProfileAge").value.trim();
+      const url = document.getElementById("editProfileAvatarUrl").value.trim();
+      const bio = document.getElementById("editProfileBio").value.trim();
+
+      app.profile.name = name;
+      app.profile.age = age;
+      if (url) app.profile.avatar = url;
+      app.profile.bio = bio;
+      localStorage.setItem("bb_profile", JSON.stringify(app.profile));
+      renderHeader();
+      showToast("تم تحديث بيانات البروفايل!");
+    }
+
+    function handleStoryFileUpload(ev) {
+      const file = ev.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingStoryImage = reader.result;
+        document.getElementById("profileStoryImageStatus").textContent = "تم إرفاق صورة للستوري ✅";
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function publishStoryFromProfile() {
+      const text = document.getElementById("profileStoryTextInput").value.trim();
+      if (!text && !pendingStoryImage) {
+        showToast("اكتب نصاً أو اختر صورة للستوري");
+        return;
+      }
+      app.stories.unshift({
+        id: "st_" + Date.now(),
+        author: app.profile.name,
+        avatar: app.profile.avatar,
+        text: text || "ستوري جديد",
+        image: pendingStoryImage,
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" })
+      });
+      localStorage.setItem("bb_stories", JSON.stringify(app.stories));
+      document.getElementById("profileStoryTextInput").value = "";
+      document.getElementById("profileStoryImageFile").value = "";
+      document.getElementById("profileStoryImageStatus").textContent = "";
+      pendingStoryImage = "";
+      showToast("تم نشر الستوري في شريط الاستوريات!");
+      openTab("feed");
+    }
+
+    function openStoryModal(idx) {
+      const st = app.stories[idx];
+      if (!st) return;
+      document.getElementById("modalStoryAuthor").textContent = `${st.author} • ${st.time || ""}`;
+      document.getElementById("modalStoryText").textContent = st.text || "";
+      const imgEl = document.getElementById("modalStoryImg");
+      if (st.image) {
+        imgEl.src = st.image;
+        imgEl.classList.remove("hidden");
+      } else {
+        imgEl.classList.add("hidden");
+      }
+      document.getElementById("storyModal").classList.remove("hidden");
+    }
+
+    function closeStoryModal() {
+      document.getElementById("storyModal").classList.add("hidden");
     }
 
     function canAccess18() {
@@ -698,78 +1011,50 @@
         app.gems -= app.unlock18Cost;
         app.unlocked18 = true;
         saveEconomy();
-        showToast(`تم فتح مستوى +18 مقابل ${app.unlock18Cost} جوهرة!`);
+        showToast(`تم فتح +18 مقابل ${app.unlock18Cost} جوهرة`);
         return true;
       }
-      showToast(`محتاج ${app.unlock18Cost} جوهرة أو VIP لفتح مستوى +18. شاهد إعلان أو اشحن!`);
+      showToast(`محتاج ${app.unlock18Cost} جوهرة أو VIP لفتح +18`);
       return false;
     }
 
     function pickRandomQuestion() {
       const cat = document.getElementById("categorySelect").value;
       const lvl = document.getElementById("levelSelect").value;
-
       if (lvl === "adult18" && !canAccess18()) {
         document.getElementById("levelSelect").value = "level1";
         return pickRandomQuestion();
       }
-
       const pool = app.questions[cat]?.[lvl] || [];
-      const text = pool[Math.floor(Math.random() * pool.length)] || "سؤال مفتوح: إيه أكتر حاجة حابب نتكلم فيها دلوقتي؟";
-
-      currentQuestion = {
-        category: cat,
-        level: lvl,
-        text,
-        options: [...app.defaultOptions]
-      };
+      const text = pool[Math.floor(Math.random() * pool.length)] || "سؤال مفتوح: إيه أكتر حاجة بتلفت نظرك؟";
+      currentQuestion = { category: cat, level: lvl, text, options: [...app.defaultOptions] };
       selectedOptions.clear();
       renderCurrentQuestion();
     }
 
     function renderCurrentQuestion() {
-      const catLabels = {
-        honesty: "صراحة",
-        personality: "اكتشاف شخصية",
-        choices: "لو خيّروك",
-        chat: "شات وسوالف",
-        challenges: "تحديات ومواقف"
-      };
-      const lvlLabels = {
-        level1: "المستوى 1 (خفيف)",
-        level2: "المستوى 2 (متوسط)",
-        level3: "المستوى 3 (عميق)",
-        adult18: "المستوى +18 (للبالغين)"
-      };
-
-      document.getElementById("qMeta").textContent = `${catLabels[currentQuestion.category] || ""} • ${lvlLabels[currentQuestion.level] || ""}`;
-      document.getElementById("qText").textContent = currentQuestion.text || "اختر سؤالاً للبدء";
+      const catMap = { honesty: "صراحة", personality: "شخصية", choices: "لو خيّروك", chat: "شات", challenges: "تحديات" };
+      const lvlMap = { level1: "مستوى 1", level2: "مستوى 2", level3: "مستوى 3", adult18: "+18" };
+      document.getElementById("qMeta").textContent = `${catMap[currentQuestion.category] || ""} • ${lvlMap[currentQuestion.level] || ""}`;
+      document.getElementById("qText").textContent = currentQuestion.text;
       renderOptions();
     }
 
     function renderOptions() {
       const container = document.getElementById("optionsContainer");
       container.innerHTML = "";
-
       currentQuestion.options.forEach((opt, idx) => {
         const row = document.createElement("div");
         row.className = "option-row";
-
         const chk = document.createElement("input");
         chk.type = "checkbox";
         chk.style.width = "auto";
         chk.checked = selectedOptions.has(idx);
-        chk.onchange = () => {
-          if (chk.checked) selectedOptions.add(idx);
-          else selectedOptions.delete(idx);
-        };
+        chk.onchange = () => chk.checked ? selectedOptions.add(idx) : selectedOptions.delete(idx);
 
         const inp = document.createElement("input");
         inp.value = opt;
-        inp.placeholder = "عدّل نص الاختيار...";
-        inp.oninput = (e) => {
-          currentQuestion.options[idx] = e.target.value;
-        };
+        inp.oninput = (e) => { currentQuestion.options[idx] = e.target.value; };
 
         const delBtn = document.createElement("button");
         delBtn.className = "btn-ghost";
@@ -779,7 +1064,6 @@
           selectedOptions.delete(idx);
           renderOptions();
         };
-
         row.append(chk, inp, delBtn);
         container.appendChild(row);
       });
@@ -793,151 +1077,49 @@
     function submitAnswer() {
       const chosen = [...selectedOptions].map(i => currentQuestion.options[i]).filter(Boolean);
       const freeText = document.getElementById("freeAnswerInput").value.trim();
-
       if (!chosen.length && !freeText) {
-        showToast("اختر اختياراً أو اكتب إجابة الأول");
+        showToast("اختر اختياراً أو اكتب إجابة");
         return;
       }
-
       const log = document.getElementById("answersLog");
       const item = document.createElement("div");
       item.className = "card";
       item.style.marginTop = "10px";
       item.style.background = "var(--card-2)";
       item.innerHTML = `
-        <div><strong>السؤال:</strong> ${currentQuestion.text}</div>
-        ${chosen.length ? `<div style="margin-top:6px;"><strong>الاختيارات:</strong> ${chosen.join(" ، ")}</div>` : ""}
-        ${freeText ? `<div style="margin-top:6px;"><strong>الإجابة الكتابية:</strong> ${freeText}</div>` : ""}
+        <div><strong>${app.profile.name}:</strong> ${currentQuestion.text}</div>
+        ${chosen.length ? `<div style="margin-top:4px;">الاختيارات: ${chosen.join(" ، ")}</div>` : ""}
+        ${freeText ? `<div style="margin-top:4px;">الإجابة: ${freeText}</div>` : ""}
       `;
       log.prepend(item);
       document.getElementById("freeAnswerInput").value = "";
-      showToast("تم تسجيل إجابتك!");
-    }
-
-    function watchAdForGems() {
-      if (app.adCode && app.adCode.trim().startsWith("http")) {
-        window.open(app.adCode.trim(), "_blank", "noopener,noreferrer");
-      }
-      app.gems += app.adReward;
-      saveEconomy();
-      showToast(`تمت إضافة ${app.adReward} جوهرة لرصيدك!`);
-    }
-
-    function requestVipUpgrade() {
-      const pkg = document.getElementById("vipPackageSelect").value;
-      const ref = document.getElementById("paymentRefInput").value.trim();
-      if (!ref) {
-        showToast("اكتب رقم العملية أو وسيلة التحويل");
-        return;
-      }
-      app.vipRequests.unshift({ pkg, ref, uid: app.uid, date: new Date().toLocaleString("ar-EG"), status: "قيد المراجعة" });
-      localStorage.setItem("bb_vip_requests", JSON.stringify(app.vipRequests));
-      document.getElementById("paymentRefInput").value = "";
-      renderWallet();
-      if (app.isOwner) renderAdminVipRequests();
-      showToast("تم إرسال طلب الشحن / VIP بنجاح!");
-    }
-
-    function renderWallet() {
-      const box = document.getElementById("vipRequestsLog");
-      if (!app.vipRequests.length) {
-        box.innerHTML = `<div class="muted">لا توجد طلبات شحن حالياً.</div>`;
-        return;
-      }
-      box.innerHTML = "<h4>طلبات الشحن المسجلة:</h4>" + app.vipRequests.map(r => `
-        <div class="card" style="background:var(--card-2); margin-top:8px;">
-          <div><strong>الباقة:</strong> ${r.pkg} — <span class="muted">${r.date}</span></div>
-          <div class="muted">مرجع التحويل: ${r.ref} — الحالة: ${r.status || "قيد المراجعة"}</div>
-        </div>
-      `).join("");
-    }
-
-    function copyShareLink() {
-      const inp = document.getElementById("shareAppLinkInput");
-      inp.value = window.location.href;
-      inp.select();
-      navigator.clipboard?.writeText(inp.value).catch(() => {});
-      showToast("تم نسخ رابط التطبيق للمشاركة!");
-    }
-
-    function createPromoAd() {
-      const title = document.getElementById("promoTitleInput").value.trim() || "إعلان عن بينك وبيني";
-      const body = document.getElementById("promoBodyInput").value.trim();
-      const tier = document.getElementById("promoTierSelect").value;
-      if (!body) {
-        showToast("اكتب نص الإعلان الأول");
-        return;
-      }
-      if (tier === "boosted" && !app.isOwner && !app.isVip) {
-        if (app.gems < 20) {
-          showToast("الإعلان المميز يحتاج 20 جوهرة.");
-          return;
-        }
-        app.gems -= 20;
-        saveEconomy();
-      }
-      app.promoAds.unshift({
-        title,
-        body,
-        boosted: tier === "boosted",
-        author: app.ownerEmail,
-        date: new Date().toLocaleString("ar-EG")
-      });
-      localStorage.setItem("bb_promo_ads", JSON.stringify(app.promoAds));
-      document.getElementById("promoTitleInput").value = "";
-      document.getElementById("promoBodyInput").value = "";
-      renderPromoAds();
-      showToast("تم نشر إعلان التطبيق بنجاح!");
-    }
-
-    function renderPromoAds() {
-      const linkInp = document.getElementById("shareAppLinkInput");
-      if (linkInp) linkInp.value = window.location.href;
-
-      const box = document.getElementById("promoAdsList");
-      if (!box) return;
-      if (!app.promoAds.length) {
-        box.innerHTML = `<div class="muted">لا توجد إعلانات ترويجية منشورة بعد — أضف أول إعلان للتعريف بالتطبيق!</div>`;
-        return;
-      }
-      const sorted = [...app.promoAds].sort((a, b) => Number(Boolean(b.boosted)) - Number(Boolean(a.boosted)));
-      box.innerHTML = sorted.map(ad => `
-        <div class="card" style="background:var(--card-2); margin-top:10px; ${ad.boosted ? "border-color: var(--accent-2);" : ""}">
-          <div class="row-flex" style="justify-content:space-between;">
-            <strong>${ad.title}</strong>
-            ${ad.boosted ? `<span class="vip-badge">⭐ مميز</span>` : `<span class="muted">${ad.date}</span>`}
-          </div>
-          <p style="margin:8px 0 0;">${ad.body}</p>
-        </div>
-      `).join("");
+      showToast("تم تسجيل الإجابة!");
     }
 
     function submitDailyAnswer() {
       const val = document.getElementById("dailyVoteInput").value.trim();
       if (!val) return;
-      app.dailyAnswers.unshift(val);
+      app.dailyAnswers.unshift(`${app.profile.name}: ${val}`);
       localStorage.setItem("bb_daily_answers", JSON.stringify(app.dailyAnswers));
       app.gems += 5;
       saveEconomy();
       document.getElementById("dailyVoteInput").value = "";
       renderFeed();
-      showToast("تمت المشاركة وحصلت على +5 جواهر!");
-    }
-
-    function addStory() {
-      const txt = document.getElementById("storyInput").value.trim();
-      if (!txt) return;
-      app.stories.unshift(txt);
-      localStorage.setItem("bb_stories", JSON.stringify(app.stories));
-      document.getElementById("storyInput").value = "";
-      renderFeed();
+      showToast("تمت المشاركة (+5 💎)");
     }
 
     function addPost() {
-      const title = document.getElementById("postTitleInput").value.trim() || "منشور عام";
+      const title = document.getElementById("postTitleInput").value.trim() || "منشور";
       const body = document.getElementById("postBodyInput").value.trim();
       if (!body) return;
-      app.posts.unshift({ title, body, likes: 0, comments: [] });
+      app.posts.unshift({
+        author: app.profile.name,
+        avatar: app.profile.avatar,
+        title,
+        body,
+        likes: 0,
+        comments: []
+      });
       localStorage.setItem("bb_posts", JSON.stringify(app.posts));
       document.getElementById("postTitleInput").value = "";
       document.getElementById("postBodyInput").value = "";
@@ -950,278 +1132,79 @@
       renderFeed();
     }
 
-    function renderFeed() {
-      document.getElementById("dailyAnswersList").innerHTML = app.dailyAnswers.slice(0, 5).map(a => `• ${a}`).join("<br>");
+    function addCommentToPost(idx) {
+      const inp = document.getElementById(`commentInp_${idx}`);
+      const txt = inp?.value.trim();
+      if (!txt) return;
+      app.posts[idx].comments.push(`${app.profile.name}: ${txt}`);
+      localStorage.setItem("bb_posts", JSON.stringify(app.posts));
+      renderFeed();
+    }
 
-      document.getElementById("storiesContainer").innerHTML = app.stories.length
-        ? app.stories.map(s => `<div class="pill">⚡ ${s}</div>`).join("")
-        : `<span class="muted">لا توجد استوريات بعد.</span>`;
+    function renderFeed() {
+      const strip = document.getElementById("storiesStrip");
+      strip.innerHTML = app.stories.length ? app.stories.map((s, i) => `
+        <div class="story-bubble" onclick="openStoryModal(${i})">
+          <div class="story-ring">
+            <img class="story-avatar" src="${s.avatar || app.profile.avatar}" alt="story" />
+          </div>
+          <span class="story-name">${s.author || "ستوري"}</span>
+        </div>
+      `).join("") : `<span class="muted">لا توجد ستوريات بعد — ارفع أول ستوري من صفحتك.</span>`;
+
+      document.getElementById("dailyAnswersList").innerHTML = app.dailyAnswers.slice(0, 5).map(a => `• ${a}`).join("<br>");
 
       const postsEl = document.getElementById("postsContainer");
       postsEl.innerHTML = app.posts.length ? app.posts.map((p, idx) => `
         <div class="feed-item">
-          <strong>${p.title}</strong>
-          <p style="margin:6px 0;">${p.body}</p>
-          <button class="btn-ghost" onclick="likePost(${idx})">❤️ إعجاب (${p.likes})</button>
-        </div>
-      `).join("") : `<div class="muted">لا توجد منشورات بعد — كن أول من ينشر!</div>`;
-    }
-
-    function syncAdminPanel() {
-      const locked = document.getElementById("adminLockedNotice");
-      const content = document.getElementById("adminPanelContent");
-      if (!app.isOwner) {
-        locked.classList.remove("hidden");
-        content.classList.add("hidden");
-        return;
-      }
-      locked.classList.add("hidden");
-      content.classList.remove("hidden");
-
-      document.getElementById("adminOwnerEmail").value = app.ownerEmail;
-      document.getElementById("adminPaymentMethods").value = app.paymentMethods;
-      document.getElementById("adminAdReward").value = app.adReward;
-      document.getElementById("adminUnlock18Cost").value = app.unlock18Cost;
-      document.getElementById("adminAdCode").value = app.adCode;
-      document.getElementById("adminDailyQuestionInput").value = app.dailyQuestion;
-      document.getElementById("adminDefaultOptionsInput").value = app.defaultOptions.join(" ، ");
-      renderAdminQuestionsList();
-      renderAdminVipMembers();
-      renderAdminVipRequests();
-    }
-
-    function verifyOwnerAccess() {
-      const val = document.getElementById("unlockOwnerInput").value.trim();
-      if (!val) return;
-      if (isOwnerAccount({ uid: app.uid, email: val, username: val })) {
-        app.ownerEmail = val;
-        app.isOwner = true;
-        app.isVip = true;
-        app.unlocked18 = true;
-        localStorage.setItem("bb_owner_email", val);
-        localStorage.setItem("bb_is_owner", "1");
-        saveEconomy();
-        syncAdminPanel();
-        showToast("تم تأكيد حساب المالك وتفعيل ROYAL VIP!");
-      } else {
-        showToast("المعرّف أو البريد غير مطابق لحساب المالك.");
-      }
-    }
-
-    function requireOwner() {
-      if (!app.isOwner) {
-        showToast("هذا الإجراء متاح لحساب المالك فقط.");
-        return false;
-      }
-      return true;
-    }
-
-    function saveAdminSettings() {
-      if (!requireOwner()) return;
-      const name = document.getElementById("adminAppName").value.trim();
-      const logo = document.getElementById("adminLogoUrl").value.trim();
-      const ownerInput = document.getElementById("adminOwnerEmail").value.trim();
-      const payVal = document.getElementById("adminPaymentMethods").value.trim();
-      const adReward = Number(document.getElementById("adminAdReward").value);
-      const unlockCost = Number(document.getElementById("adminUnlock18Cost").value);
-      const adCodeVal = document.getElementById("adminAdCode").value.trim();
-
-      if (name) {
-        document.getElementById("appNameDisplay").textContent = name;
-        document.title = name;
-      }
-      if (logo) {
-        document.getElementById("appLogo").src = logo;
-      }
-      if (ownerInput) {
-        app.ownerEmail = ownerInput;
-        localStorage.setItem("bb_owner_email", ownerInput);
-      }
-      if (payVal) {
-        app.paymentMethods = payVal;
-        localStorage.setItem("bb_payment_methods", payVal);
-      }
-      if (adReward > 0) {
-        app.adReward = adReward;
-        localStorage.setItem("bb_ad_reward", String(adReward));
-      }
-      if (unlockCost >= 0) {
-        app.unlock18Cost = unlockCost;
-        localStorage.setItem("bb_unlock18_cost", String(unlockCost));
-      }
-      app.adCode = adCodeVal;
-      localStorage.setItem("bb_ad_code", adCodeVal);
-
-      saveEconomy();
-      showToast("تم حفظ جميع إعدادات التطبيق والإعلانات بنجاح!");
-    }
-
-    function grantVipToTargetUser() {
-      if (!requireOwner()) return;
-      const target = document.getElementById("adminTargetUserInput").value.trim();
-      const grantType = document.getElementById("adminGrantTypeSelect").value;
-      if (!target) {
-        showToast("اكتب معرّف المستخدم أو بريده الإلكتروني الأول");
-        return;
-      }
-
-      const normTarget = target.toLowerCase();
-      const exists = app.vipUsers.some(u => u.target.toLowerCase() === normTarget);
-      if (!exists) {
-        app.vipUsers.unshift({
-          target,
-          type: grantType,
-          date: new Date().toLocaleString("ar-EG")
-        });
-      } else {
-        app.vipUsers = app.vipUsers.map(u => u.target.toLowerCase() === normTarget ? { ...u, type: grantType } : u);
-      }
-
-      if (normTarget === app.uid.toLowerCase() || normTarget === app.ownerEmail.toLowerCase()) {
-        if (grantType === "vip") {
-          app.isVip = true;
-          app.unlocked18 = true;
-        } else if (grantType === "gems_100") {
-          app.gems += 100;
-        } else if (grantType === "gems_300") {
-          app.gems += 300;
-        }
-      }
-
-      document.getElementById("adminTargetUserInput").value = "";
-      saveEconomy();
-      renderAdminVipMembers();
-      showToast(`تم تفعيل ${grantType} للمستخدم ${target}!`);
-    }
-
-    function removeVipMember(idx) {
-      if (!requireOwner()) return;
-      app.vipUsers.splice(idx, 1);
-      saveEconomy();
-      renderAdminVipMembers();
-      showToast("تمت إزالة العضو من قائمة VIP.");
-    }
-
-    function renderAdminVipMembers() {
-      const box = document.getElementById("adminVipMembersList");
-      if (!box) return;
-      if (!app.vipUsers.length) {
-        box.innerHTML = `<div class="muted">لم تتم إضافة أعضاء VIP يدوياً بعد.</div>`;
-        return;
-      }
-      box.innerHTML = "<strong>الأعضاء المفعّلون VIP:</strong>" + app.vipUsers.map((u, idx) => `
-        <div class="option-row" style="justify-content:space-between;">
-          <div>
-            <strong>${u.target}</strong> — <span class="vip-badge">${u.type}</span>
-            <div class="muted">${u.date}</div>
+          <div class="row-flex">
+            <img src="${p.avatar || app.profile.avatar}" style="width:32px; height:32px; border-radius:50%; object-fit:cover;" alt="" />
+            <strong>${p.author || "مستخدم"}</strong>
+            <span class="pill">${p.title}</span>
           </div>
-          <button class="btn-ghost" onclick="removeVipMember(${idx})">إزالة</button>
-        </div>
-      `).join("");
-    }
-
-    function addQuestionToBank() {
-      if (!requireOwner()) return;
-      const qText = document.getElementById("adminNewQuestion").value.trim();
-      if (!qText) return;
-      const cat = document.getElementById("adminQCategory").value;
-      const lvl = document.getElementById("adminQLevel").value;
-      app.questions[cat][lvl].push(qText);
-      localStorage.setItem("bb_questions", JSON.stringify(app.questions));
-      document.getElementById("adminNewQuestion").value = "";
-      renderAdminQuestionsList();
-      showToast("تمت إضافة السؤال إلى البنك!");
-    }
-
-    function deleteQuestionFromBank(cat, lvl, idx) {
-      if (!requireOwner()) return;
-      app.questions[cat][lvl].splice(idx, 1);
-      localStorage.setItem("bb_questions", JSON.stringify(app.questions));
-      renderAdminQuestionsList();
-      showToast("تم حذف السؤال.");
-    }
-
-    function renderAdminQuestionsList() {
-      const cat = document.getElementById("adminQCategory").value;
-      const lvl = document.getElementById("adminQLevel").value;
-      const list = app.questions[cat]?.[lvl] || [];
-      const box = document.getElementById("adminQuestionsList");
-      box.innerHTML = list.length ? list.map((q, idx) => `
-        <div class="option-row" style="justify-content:space-between;">
-          <span>${q}</span>
-          <button class="btn-ghost" onclick="deleteQuestionFromBank('${cat}','${lvl}',${idx})">حذف</button>
-        </div>
-      `).join("") : `<div class="muted">لا توجد أسئلة في هذا القسم والمستوى.</div>`;
-    }
-
-    function saveDailyAndOptions() {
-      if (!requireOwner()) return;
-      const dq = document.getElementById("adminDailyQuestionInput").value.trim();
-      const optsRaw = document.getElementById("adminDefaultOptionsInput").value.trim();
-      if (dq) {
-        app.dailyQuestion = dq;
-        localStorage.setItem("bb_daily_question", dq);
-      }
-      if (optsRaw) {
-        const parsed = optsRaw.split(/[،,]/).map(s => s.trim()).filter(Boolean);
-        if (parsed.length) {
-          app.defaultOptions = parsed;
-          localStorage.setItem("bb_default_options", JSON.stringify(parsed));
-        }
-      }
-      renderHeader();
-      showToast("تم تحديث سؤال اليوم والاختيارات الافتراضية!");
-    }
-
-    function approveVipRequest(idx) {
-      if (!requireOwner()) return;
-      const req = app.vipRequests[idx];
-      if (!req) return;
-      req.status = "مفعّل (VIP)";
-
-      const alreadyListed = app.vipUsers.some(u => u.target.toLowerCase() === req.uid.toLowerCase());
-      if (!alreadyListed) {
-        app.vipUsers.unshift({ target: req.uid, type: req.pkg, date: new Date().toLocaleString("ar-EG") });
-      }
-
-      if (req.uid === app.uid) {
-        if (req.pkg === "vip_monthly") {
-          app.isVip = true;
-          app.unlocked18 = true;
-        }
-        if (req.pkg === "gems_100") app.gems += 100;
-        if (req.pkg === "gems_300") app.gems += 300;
-      }
-
-      saveEconomy();
-      localStorage.setItem("bb_vip_requests", JSON.stringify(app.vipRequests));
-      renderAdminVipMembers();
-      renderAdminVipRequests();
-      renderWallet();
-      showToast("تمت الموافقة على الطلب وتفعيل VIP!");
-    }
-
-    function renderAdminVipRequests() {
-      const box = document.getElementById("adminVipRequestsList");
-      if (!app.vipRequests.length) {
-        box.innerHTML = `<div class="muted">لا توجد طلبات شحن حالياً.</div>`;
-        return;
-      }
-      box.innerHTML = app.vipRequests.map((r, idx) => `
-        <div class="option-row" style="justify-content:space-between;">
-          <div>
-            <strong>${r.pkg}</strong> — <span class="muted">${r.ref}</span>
-            <div class="muted">المستخدم: ${r.uid} — الحالة: ${r.status || "قيد المراجعة"}</div>
+          <p style="margin:8px 0;">${p.body}</p>
+          <div class="row-flex">
+            <button class="btn-ghost" onclick="likePost(${idx})">❤️ إعجاب (${p.likes})</button>
           </div>
-          <button class="btn-gold" onclick="approveVipRequest(${idx})">تفعيل</button>
+          <div class="row-flex" style="margin-top:8px;">
+            <input id="commentInp_${idx}" placeholder="اكتب تعليقاً..." style="flex:1; margin:0;" />
+            <button class="btn-ghost" onclick="addCommentToPost(${idx})">تعليق</button>
+          </div>
+          ${(p.comments || []).length ? `<div class="muted" style="margin-top:6px;">${p.comments.map(c => `• ${c}`).join("<br>")}</div>` : ""}
         </div>
-      `).join("");
+      `).join("") : `<div class="muted">لا توجد منشورات بعد.</div>`;
     }
 
-    renderHeader();
-    pickRandomQuestion();
-  </script>
+    /* الغرف الخاصة */
+    function createPrivateRoom() {
+      const name = document.getElementById("newRoomNameInput").value.trim() || "غرفة خاصة";
+      const code = "BB-" + Math.floor(1000 + Math.random() * 9000);
+      app.rooms[code] = {
+        name,
+        code,
+        messages: [{ sender: "النظام", text: `تم إنشاء الغرفة "${name}" — شارك الكود ${code} للبدء`, type: "sys" }]
+      };
+      app.activeRoomCode = code;
+      localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      localStorage.setItem("bb_active_room", code);
+      document.getElementById("newRoomNameInput").value = "";
+      renderRoomView();
+      showToast(`تم إنشاء الغرفة بكود ${code}`);
+    }
 
-  <!-- مزامنة سحابية اختيارية مع Firebase عند إضافة المفاتيح -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-
+    function joinPrivateRoom() {
+      const code = document.getElementById("joinRoomCodeInput").value.trim().toUpperCase();
+      if (!code) return;
+      if (!app.rooms[code]) {
+        app.rooms[code] = { name: `غرفة ${code}`, code, messages: [] };
+      }
+      app.activeRoomCode = code;
+      localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      localStorage.setItem("bb_active_room", code);
+      renderRoomView();
+      showToast(`تم الدخول للغرفة ${code}`);
+    }
+
+    function copyRoomCode() {
+      if (!app.activeRoomCode) return;
+      navigator.clipboard?.writeText(app.activeRoomCode).catc
