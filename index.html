@@ -67,6 +67,15 @@
       gap: 6px;
     }
 
+    .notif-counter {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+    }
+
     button {
       cursor: pointer;
       border: none;
@@ -170,34 +179,117 @@
     }
     .feed-item:first-child { border-top: none; padding-top: 0; margin-top: 0; }
 
-    .chat-box {
+    /* قائمة الرسائل الخاصة بأسلوب إنستغرام/واتساب */
+    .inbox-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .inbox-item {
       background: var(--card-2);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
-      max-height: 310px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .inbox-item:hover {
+      border-color: rgba(225, 29, 72, 0.5);
+      background: rgba(30, 19, 41, 0.95);
+    }
+    .inbox-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #111; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* شاشة الشات المباشرة بأسلوب واتساب/إنستغرام */
+    .dm-shell {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      margin-top: 10px;
+    }
+    .dm-header {
+      background: rgba(9, 6, 12, 0.72);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .chat-box {
+      padding: 14px;
+      height: 340px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
+      gap: 10px;
+      background: radial-gradient(circle at bottom right, rgba(225, 29, 72, 0.08), transparent 60%);
     }
     .msg-bubble {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 14px 14px 4px 14px;
       padding: 9px 12px;
-      max-width: 85%;
+      max-width: 82%;
+      align-self: flex-end;
     }
     .msg-bubble.mine {
       align-self: flex-start;
-      border-color: rgba(225, 29, 72, 0.45);
-      background: rgba(225, 29, 72, 0.14);
+      border-radius: 14px 14px 14px 4px;
+      border-color: rgba(225, 29, 72, 0.48);
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.24), rgba(190, 24, 93, 0.16));
     }
     .msg-question {
       border-color: var(--accent-2);
-      background: rgba(245, 158, 11, 0.12);
+      background: rgba(245, 158, 11, 0.14);
     }
+    .msg-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .dm-composer {
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      background: rgba(9, 6, 12, 0.65);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .dm-composer input { margin-top: 0; flex: 1; border-radius: 999px; padding: 10px 14px; }
+
+    .notif-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .notif-row {
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .notif-row:first-of-type { border-top: none; padding-top: 0; }
 
     nav.bottom-nav {
       position: fixed;
@@ -222,6 +314,7 @@
       align-items: center;
       gap: 2px;
       font-size: 0.72rem;
+      position: relative;
     }
     .bnav-btn span.ico { font-size: 1.15rem; }
     .bnav-btn.active { color: #fff; background: rgba(225, 29, 72, 0.2); }
@@ -269,6 +362,7 @@
     </div>
 
     <div class="row-flex">
+      <button class="btn-ghost" onclick="openTab('rooms')">🔔 <span id="topNotifBadge" class="notif-counter">0</span></button>
       <div class="pill">💎 <strong id="gemsCount">0</strong></div>
       <button class="btn-ghost" onclick="watchAdForGems()">🎬 +<span id="adRewardLabel">15</span></button>
       <button class="btn-gold" onclick="openTab('admin')">👑 VIP</button>
@@ -389,43 +483,76 @@
       <div id="postsContainer" style="margin-top: 14px;"></div>
     </section>
 
-    <!-- 3. الرسائل والغرف الخاصة + الأسئلة داخل الغرفة -->
+    <!-- 3. الرسائل الخاصة والشات بأسلوب واتساب / إنستغرام + الإشعارات -->
     <section id="tab-rooms" class="card hidden">
-      <h2>💬 الرسائل والغرف الخاصة</h2>
-      <p class="muted">أنشئ غرفة خاصة وشارك الكود مع الطرف التاني، أو ادخل بكود غرفة موجود واسحب أسئلة جوه الشات.</p>
-
-      <div class="grid-2">
-        <div class="card" style="background: var(--card-2);">
-          <h3>إنشاء غرفة جديدة</h3>
-          <input id="newRoomNameInput" placeholder="اسم الغرفة (اختياري، مثال: سهرتنا)" />
-          <button class="btn-primary" style="margin-top: 10px;" onclick="createPrivateRoom()">+ إنشاء غرفة وتوليد كود</button>
+      <div class="row-flex" style="justify-content: space-between;">
+        <div>
+          <h2 style="margin:0;">💬 الرسائل الخاصة والشات</h2>
+          <div class="muted">قائمة رسائلك الخاصة، دخول فوري بالكود إلى الشات، وإشعارات داخل التطبيق</div>
         </div>
-
-        <div class="card" style="background: var(--card-2);">
-          <h3>الانضمام بكود الغرفة</h3>
-          <input id="joinRoomCodeInput" placeholder="اكتب كود الغرفة مثل: BB-4821" />
-          <button class="btn-gold" style="margin-top: 10px;" onclick="joinPrivateRoom()">دخول الغرفة</button>
+        <div class="row-flex">
+          <button class="btn-ghost" onclick="requestBrowserNotifications()">🔔 تفعيل الإشعارات</button>
+          <button class="btn-primary" onclick="toggleNewChatDrawer()">+ شات / غرفة جديدة</button>
         </div>
       </div>
 
-      <div id="activeRoomPanel" class="card hidden" style="background: var(--card-2); margin-top: 14px;">
-        <div class="row-flex" style="justify-content: space-between;">
+      <!-- دخول فوري للشات بالكود أو إنشاء شات خاص -->
+      <div id="newChatDrawer" class="card" style="background: var(--card-2); margin-top: 12px;">
+        <div class="grid-2">
           <div>
-            <strong id="roomTitleDisplay">غرفة خاصة</strong>
-            <div class="muted">الكود: <strong id="roomCodeDisplay">---</strong></div>
+            <strong>دخول فوري لشات خاص بالكود</strong>
+            <input id="joinRoomCodeInput" placeholder="اكتب الكود مثل: BB-4821 أو 4821" onkeydown="if(event.key==='Enter') joinPrivateRoom()" />
+            <button class="btn-gold" style="margin-top: 8px;" onclick="joinPrivateRoom()">دخول الشات الآن</button>
+          </div>
+          <div>
+            <strong>إنشاء شات خاص جديد</strong>
+            <input id="newRoomNameInput" placeholder="اسم المحادثة أو الطرف (اختياري)" />
+            <button class="btn-primary" style="margin-top: 8px;" onclick="createPrivateRoom()">إنشاء وفتح الشات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- قائمة الرسائل الخاصة (Inbox) -->
+      <div id="inboxView">
+inboxView">
+        <div class="row-flex" style="justify-content: space-between; margin-top: 12px;">
+          <strong>قائمة الرسائل الخاصة</strong>
+          <span class="muted" id="inboxCountLabel">0 محادثات</span>
+        </div>
+        <div id="inboxList" class="inbox-list"></div>
+      </div>
+
+      <!-- واجهة الشات المباشرة بأسلوب واتساب / إنستغرام -->
+      <div id="activeRoomPanel" class="dm-shell hidden">
+        <div class="dm-header">
+          <div class="row-flex">
+            <button class="btn-ghost" onclick="backToInbox()">→ القائمة</button>
+            <div>
+              <strong id="roomTitleDisplay">محادثة خاصة</strong>
+              <div class="muted">كود الشات: <strong id="roomCodeDisplay">---</strong></div>
+            </div>
           </div>
           <div class="row-flex">
             <button class="btn-ghost" onclick="copyRoomCode()">نسخ الكود</button>
-            <button class="btn-gold" onclick="sendQuestionIntoRoom()">🎲 إرسال سؤال للغرفة</button>
+            <button class="btn-gold" onclick="sendQuestionIntoRoom()">🎲 إرسال سؤال</button>
           </div>
         </div>
 
         <div id="roomMessagesBox" class="chat-box"></div>
 
-        <div class="row-flex">
-          <input id="roomMsgInput" placeholder="اكتب رسالة خاصة داخل الغرفة..." style="flex:1; margin:0;" />
-          <button class="btn-primary" onclick="sendRoomMessage()">إرسال</button>
+        <div class="dm-composer">
+          <input id="roomMsgInput" placeholder="اكتب رسالة..." onkeydown="if(event.key==='Enter') sendRoomMessage()" />
+          <button class="btn-primary" onclick="sendRoomMessage()">إرسال ➤</button>
         </div>
+      </div>
+
+      <!-- صندوق الإشعارات داخل التطبيق -->
+      <div class="notif-box">
+        <div class="row-flex" style="justify-content: space-between;">
+          <strong>🔔 الإشعارات داخل التطبيق</strong>
+          <button class="btn-ghost" onclick="clearNotifications()">مسح الكل</button>
+        </div>
+        <div id="notificationsList" style="margin-top: 8px;"></div>
       </div>
     </section>
 
@@ -759,6 +886,19 @@
         bio: "أهلاً بك في مساحة الصراحة والتفاعل."
       };
 
+      const defaultRooms = {
+        "BB-1001": {
+          name: "شات خاص سريع",
+          code: "BB-1001",
+          unread: 0,
+          messages: [
+            { sender: "النظام", text: "مرحباً بك في الشات الخاص! شارك الكود مع الطرف الآخر وابدأوا الكلام.", type: "sys", time: "الآن" }
+          ]
+        }
+      };
+
+      const savedRooms = JSON.parse(localStorage.getItem("bb_rooms") || "null") || defaultRooms;
+
       const state = {
         uid,
         ownerEmail: savedEmail,
@@ -780,11 +920,13 @@
         vipRequests: JSON.parse(localStorage.getItem("bb_vip_requests") || "[]"),
         vipUsers,
         promoAds: JSON.parse(localStorage.getItem("bb_promo_ads") || "[]"),
-        rooms: JSON.parse(localStorage.getItem("bb_rooms") || "{}"),
-        activeRoomCode: localStorage.getItem("bb_active_room") || ""
+        rooms: savedRooms,
+        activeRoomCode: "",
+        notifications: JSON.parse(localStorage.getItem("bb_notifications") || "[]")
       };
 
       localStorage.setItem("bb_questions", JSON.stringify(state.questions));
+      localStorage.setItem("bb_rooms", JSON.stringify(state.rooms));
       return state;
     }
 
@@ -799,6 +941,67 @@
       el.classList.remove("hidden");
       clearTimeout(window.__toastTimer);
       window.__toastTimer = setTimeout(() => el.classList.add("hidden"), 2600);
+    }
+
+    function pushNotification(text, triggerBrowser = true) {
+      const item = {
+        id: "nt_" + Date.now(),
+        text,
+        time: new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }),
+        read: false
+      };
+      app.notifications.unshift(item);
+      localStorage.setItem("bb_notifications", JSON.stringify(app.notifications));
+      renderNotificationsBadge();
+      renderNotificationsList();
+
+      if (triggerBrowser && "Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification("بينك وبيني ❤️", { body: text });
+        } catch (_) {}
+      }
+    }
+
+    function requestBrowserNotifications() {
+      if (!("Notification" in window)) {
+        showToast("المتصفح لا يدعم إشعارات النظام، والإشعارات الداخلية مفعّلة");
+        return;
+      }
+      Notification.requestPermission().then((perm) => {
+        if (perm === "granted") {
+          showToast("تم تفعيل إشعارات المتصفح والتطبيق ✅");
+        } else {
+          showToast("تم الإبقاء على الإشعارات داخل التطبيق");
+        }
+      }).catch(() => {});
+    }
+
+    function renderNotificationsBadge() {
+      const unreadCount = app.notifications.filter(n => !n.read).length;
+      const badge = document.getElementById("topNotifBadge");
+      if (badge) badge.textContent = String(unreadCount);
+    }
+
+    function renderNotificationsList() {
+      const box = document.getElementById("notificationsList");
+      if (!box) return;
+      if (!app.notifications.length) {
+        box.innerHTML = `<div class="muted">لا توجد إشعارات جديدة حالياً.</div>`;
+        return;
+      }
+      box.innerHTML = app.notifications.slice(0, 8).map(n => `
+        <div class="notif-row">
+          <span>• ${n.text}</span>
+          <span class="muted">${n.time}</span>
+        </div>
+      `).join("");
+    }
+
+    function clearNotifications() {
+      app.notifications = [];
+      localStorage.setItem("bb_notifications", JSON.stringify(app.notifications));
+      renderNotificationsBadge();
+      renderNotificationsList();
     }
 
     function saveEconomy() {
@@ -849,6 +1052,7 @@
 
       renderAdSlot();
       renderProfileView();
+      renderNotificationsBadge();
     }
 
     function openTab(tabName) {
@@ -983,6 +1187,7 @@
       document.getElementById("profileStoryImageFile").value = "";
       document.getElementById("profileStoryImageStatus").textContent = "";
       pendingStoryImage = "";
+      pushNotification(`نشر ${app.profile.name} ستوري جديداً`);
       showToast("تم نشر الستوري في شريط الاستوريات!");
       openTab("feed");
     }
@@ -1124,6 +1329,7 @@
       localStorage.setItem("bb_posts", JSON.stringify(app.posts));
       document.getElementById("postTitleInput").value = "";
       document.getElementById("postBodyInput").value = "";
+      pushNotification(`نشر ${app.profile.name} منشوراً جديداً: ${title}`);
       renderFeed();
     }
 
@@ -1176,49 +1382,91 @@
       `).join("") : `<div class="muted">لا توجد منشورات بعد.</div>`;
     }
 
+    function toggleNewChatDrawer() {
+      document.getElementById("newChatDrawer").classList.toggle("hidden");
+    }
+
+    function normalizeRoomCode(raw) {
+      const cleaned = String(raw || "").trim().toUpperCase().replace(/\s+/g, "");
+      if (!cleaned) return "";
+      return cleaned.startsWith("BB-") ? cleaned : "BB-" + cleaned;
+    }
+
+    function openChatByCode(code) {
+      if (!code || !app.rooms[code]) return;
+      app.activeRoomCode = code;
+      app.rooms[code].unread = 0;
+      app.notifications.forEach(n => { n.read = true; });
+      localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      localStorage.setItem("bb_notifications", JSON.stringify(app.notifications));
+      document.getElementById("newChatDrawer").classList.add("hidden");
+      renderNotificationsBadge();
+      renderRoomView();
+    }
+
+    function backToInbox() {
+      app.activeRoomCode = "";
+      renderRoomView();
+    }
+
     function createPrivateRoom() {
-      const name = document.getElementById("newRoomNameInput").value.trim() || "غرفة خاصة";
+      const name = document.getElementById("newRoomNameInput").value.trim() || "شات خاص";
       const code = "BB-" + Math.floor(1000 + Math.random() * 9000);
+      const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
       app.rooms[code] = {
         name,
         code,
-        messages: [{ sender: "النظام", text: `تم إنشاء الغرفة "${name}" — شارك الكود ${code} للبدء`, type: "sys" }]
+        unread: 0,
+        messages: [
+          { sender: "النظام", text: `تم فتح الشات الخاص "${name}" — كود الدخول: ${code}`, type: "sys", time: nowTime }
+        ]
       };
-      app.activeRoomCode = code;
       localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
-      localStorage.setItem("bb_active_room", code);
       document.getElementById("newRoomNameInput").value = "";
-      renderRoomView();
-      showToast(`تم إنشاء الغرفة بكود ${code}`);
+      pushNotification(`تم إنشاء شات خاص "${name}" بكود ${code}`);
+      openChatByCode(code);
+      showToast(`تم فتح الشات بكود ${code}`);
     }
 
     function joinPrivateRoom() {
-      const code = document.getElementById("joinRoomCodeInput").value.trim().toUpperCase();
-      if (!code) return;
-      if (!app.rooms[code]) {
-        app.rooms[code] = { name: `غرفة ${code}`, code, messages: [] };
+      const inp = document.getElementById("joinRoomCodeInput");
+      const raw = inp?.value.trim() || "";
+      const code = normalizeRoomCode(raw);
+      if (!code) {
+        showToast("اكتب كود الغرفة أولاً");
+        return;
       }
-      app.activeRoomCode = code;
+      const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      if (!app.rooms[code]) {
+        app.rooms[code] = {
+          name: `شات ${code}`,
+          code,
+          unread: 0,
+          messages: [{ sender: "النظام", text: `تم فتح الشات الخاص بينكم (${code})`, type: "sys", time: nowTime }]
+        };
+      }
       localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
-      localStorage.setItem("bb_active_room", code);
-      renderRoomView();
-      showToast(`تم الدخول للغرفة ${code}`);
+      if (inp) inp.value = "";
+      openChatByCode(code);
+      showToast(`تم فتح الشات ${code}`);
     }
 
     function copyRoomCode() {
       if (!app.activeRoomCode) return;
       navigator.clipboard?.writeText(app.activeRoomCode).catch(() => {});
-      showToast("تم نسخ كود الغرفة!");
+      showToast("تم نسخ كود الشات!");
     }
 
     function sendRoomMessage() {
-            const code = app.activeRoomCode;
+      const code = app.activeRoomCode;
       const inp = document.getElementById("roomMsgInput");
       const text = inp?.value.trim();
       if (!code || !text) return;
-      app.rooms[code].messages.push({ sender: app.profile.name, uid: app.uid, text, type: "chat" });
+      const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      app.rooms[code].messages.push({ sender: app.profile.name, uid: app.uid, text, type: "chat", time: nowTime });
       localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
       inp.value = "";
+      pushNotification(`رسالة جديدة في ${app.rooms[code].name}: ${text}`);
       renderRoomView();
     }
 
@@ -1226,23 +1474,72 @@
       const code = app.activeRoomCode;
       if (!code) return;
       const q = currentQuestion.text || "سؤال سريع: إيه أكتر حاجة عاجباك في كلامنا النهاردة؟";
+      const nowTime = new Date().toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
       app.rooms[code].messages.push({
         sender: app.profile.name,
         uid: app.uid,
-        text: `🎲 سؤال داخل الغرفة: ${q}`,
-        type: "question"
+        text: `🎲 سؤال داخل الشات: ${q}`,
+        type: "question",
+        time: nowTime
       });
       localStorage.setItem("bb_rooms", JSON.stringify(app.rooms));
+      pushNotification(`تم إرسال سؤال في ${app.rooms[code].name}`);
       renderRoomView();
     }
 
+    function renderInboxList() {
+      const listEl = document.getElementById("inboxList");
+      const countEl = document.getElementById("inboxCountLabel");
+      const codes = Object.keys(app.rooms);
+      if (countEl) countEl.textContent = `${codes.length} محادثات`;
+      if (!listEl) return;
+
+      if (!codes.length) {
+        listEl.innerHTML = `<div class="muted">لا توجد رسائل خاصة بعد — اضغط "+ شات / غرفة جديدة" لبدء أول محادثة.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = codes.map(code => {
+        const room = app.rooms[code];
+        const lastMsg = (room.messages || []).slice(-1)[0];
+        const preview = lastMsg ? lastMsg.text : "ابدأ المحادثة الآن";
+        const previewTime = lastMsg?.time || "";
+        const initial = (room.name || code).trim().charAt(0).toUpperCase() || "💬";
+        const unreadBadge = room.unread ? `<span class="notif-counter">${room.unread}</span>` : "";
+
+        return `
+          <div class="inbox-item" onclick="openChatByCode('${code}')">
+            <div class="row-flex" style="flex:1; min-width:0;">
+              <div class="inbox-avatar">${initial}</div>
+              <div style="min-width:0; flex:1;">
+                <div class="row-flex" style="justify-content:space-between;">
+                  <strong>${room.name}</strong>
+                  <span class="muted">${previewTime}</span>
+                </div>
+                <div class="muted" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px;">${preview}</div>
+              </div>
+            </div>
+            ${unreadBadge}
+          </div>
+        `;
+      }).join("");
+    }
+
     function renderRoomView() {
+      renderInboxList();
+      renderNotificationsList();
+
+      const inboxView = document.getElementById("inboxView");
       const panel = document.getElementById("activeRoomPanel");
       const room = app.rooms[app.activeRoomCode];
+
       if (!room) {
+        inboxView.classList.remove("hidden");
         panel.classList.add("hidden");
         return;
       }
+
+      inboxView.classList.add("hidden");
       panel.classList.remove("hidden");
       document.getElementById("roomTitleDisplay").textContent = room.name;
       document.getElementById("roomCodeDisplay").textContent = room.code;
@@ -1250,8 +1547,11 @@
       const box = document.getElementById("roomMessagesBox");
       box.innerHTML = (room.messages || []).map(m => `
         <div class="msg-bubble ${m.uid === app.uid ? "mine" : ""} ${m.type === "question" ? "msg-question" : ""}">
-          <div class="muted">${m.sender}</div>
-          <div style="margin-top:2px;">${m.text}</div>
+          <div>${m.text}</div>
+          <div class="msg-meta">
+            <span>${m.sender}</span>
+            <span>${m.time || ""}</span>
+          </div>
         </div>
       `).join("");
       box.scrollTop = box.scrollHeight;
